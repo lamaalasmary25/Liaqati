@@ -1,6 +1,4 @@
 
-
-
 package com.liaqaty.liaqaty.controller;
 
 import org.springframework.stereotype.Controller;
@@ -11,9 +9,8 @@ import org.springframework.web.bind.annotation.RequestMapping;
 
 import com.liaqaty.liaqaty.DTO.ProgressDTO;
 import com.liaqaty.liaqaty.service.ProgressService;
-//this class just displays the page, and pass ID to js to get Data
+
 @Controller
-@RequestMapping("/progress")
 public class ProgressPageController {
 
     private final ProgressService progressService;
@@ -22,7 +19,7 @@ public class ProgressPageController {
         this.progressService = progressService;
     }
 
-    @GetMapping("/{userId}")
+    @GetMapping("/progress/{userId}")
     public String showProgress(@PathVariable Integer userId, Model model) {
         ProgressDTO p = progressService.getUserProgress(userId);
 
@@ -33,7 +30,21 @@ public class ProgressPageController {
         model.addAttribute("remainingMinutes", p.getRemainingMinutes());
         model.addAttribute("milestoneProgress", p.getMilestoneProgress());
 
-        // badges and logs: see below
         return "progress";
+    }
+
+    @GetMapping("/calorie-calculator")
+    public String showCalorieCalculator() {
+        return "calorie-calculator";
+    }
+
+    @GetMapping("/water-reminder")
+    public String showWaterReminder() {
+        return "water-reminder";
+    }
+
+    @GetMapping("/rest-timer")
+    public String showRestTimer() {
+        return "rest-timer";
     }
 }
