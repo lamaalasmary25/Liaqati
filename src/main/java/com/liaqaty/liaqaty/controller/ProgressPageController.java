@@ -1,5 +1,6 @@
 
 
+
 package com.liaqaty.liaqaty.controller;
 
 import org.springframework.stereotype.Controller;
@@ -36,4 +37,3 @@ public class ProgressPageController {
         return "progress";
     }
 }
-
