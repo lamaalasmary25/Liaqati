@@ -8,37 +8,58 @@
 </head>
 <body>
   <div class="container">
-	<form method="post" th:action="@{/diary}">
-	  <div class="mb-3">
-	    <label for="workout" class="form-label">Workout</label>
-	    <select id="workout" name="workout" class="form-select" required>
-	      <option value="">Choose a workout...</option>
-	      <option th:each="w : ${workouts}" th:value="${w.workoutId}" th:text="${w.workoutName}">Workout</option>
-	    </select>
-	  </div>
-	  <div class="mb-3">
-	    <label for="date" class="form-label">Date</label>
-	    <input type="date" id="date" name="date" th:value="${today}" class="form-control" required>
-	  </div>
+	<form method="post" th:action="@{/api/diary}">
 
-	  <div class="mb-3">
-	    <label for="time" class="form-label">Time</label>
-	    <input type="time" name="time" id="time" th:value="${currentTime}" class="form-control" required>
-	  </div>
+	    <div class="mb-3">
+	        <label for="workoutId" class="form-label">Workout</label>
 
-	  <div class="mb-3">
-	    <label for="minutes" class="form-label">Duration (minutes)</label>
-	    <select id="minutes" name="minutes"  class="form-select" required>
-	      <option value="">How long?</option>
-	      <option th:each="m : ${#numbers.sequence(5, 120, 5)}"
-	              th:value="${m}" th:text="${m} + ' min'">30 min</option>
-	    </select>
-	  </div>
+	        <select id="workoutId" name="workoutId"
+	                class="form-select" required>
 
-	  <button type="submit" class="btn btn-success"
-	          title="Saves this workout to your history">
-	    Mark as Completed
-	  </button>
+	            <option value="">Choose a workout...</option>
+
+	            <option th:each="w : ${workouts}"
+	                    th:value="${w.workoutId}"
+	                    th:text="${w.workoutName}">
+	            </option>
+
+	        </select>
+	    </div>
+
+	    <div class="mb-3">
+	        <label for="date" class="form-label">Date</label>
+	        <input type="date" id="date" name="date"
+	               th:value="${today}" class="form-control" required>
+	    </div>
+
+	    <div class="mb-3">
+	        <label for="time" class="form-label">Time</label>
+	        <input type="time" id="time" name="time"
+	               th:value="${currentTime}" class="form-control" required>
+	    </div>
+
+	    <div class="mb-3">
+	        <label for="durationMinutes" class="form-label">
+	            Duration (minutes)
+	        </label>
+
+	        <select id="durationMinutes" name="durationMinutes"
+	                class="form-select" required>
+
+	            <option value="">How long?</option>
+
+	            <option th:each="m : ${#numbers.sequence(5, 120, 5)}"
+	                    th:value="${m}"
+	                    th:text="${m} + ' min'">
+	            </option>
+
+	        </select>
+	    </div>
+
+	    <button type="submit" class="btn btn-success">
+	        Mark as Completed
+	    </button>
+
 	</form>
 </body>
 </html>
