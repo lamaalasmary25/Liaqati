@@ -52,4 +52,15 @@ public class WorkoutService {
 
         return workoutLogRepository.save(log);
     }
+    public List<Workout> getAllWorkouts() {
+		return workoutRepository.findAll();
+	}
+    public Workout getWorkoutById(Integer workoutId) {
+        return workoutRepository.findById(workoutId)
+                .orElseThrow(() -> new RuntimeException("Workout not found"));
+    }
+    public List<WorkoutLog> getUserWorkoutHistory(Integer userId) {
+        return workoutLogRepository.findByUser_UserIdOrderByCompletionDateDesc(userId);
+    }
+	
 }
