@@ -13,18 +13,18 @@
       Total workouts: <span th:text="${total}">0</span>
     </p>
 
-    <table class="workout-Logs">
-      <thead>
-        <tr><th>Date</th><th>Workout</th><th>Minutes</th></tr>
-      </thead>
-      <tbody>
-        <tr th:each="log : ${logs}">
-          <td th:text="${log.completionDate}">date</td>
-          <td th:text="${log.workout.workoutName}">name</td>
-          <td th:text="${log.durationMinutes}">0</td>
-        </tr>
-      </tbody>
-    </table>
+	<table class="table table-striped workout-Logs">
+	  <thead>
+	    <tr><th>Date</th><th>Workout</th><th>Minutes</th></tr>
+	  </thead>
+	  <tbody>
+	    <tr th:each="log : ${logs}">
+	      <td th:text="${log.completionDate != null ? #temporals.format(log.completionDate, 'MMM dd, yyyy HH:mm') : ''}">date</td>
+	      <td th:text="${log.workout?.workoutName}">name</td>
+	      <td th:text="${log.durationMinutes}">0</td>
+	    </tr>
+	  </tbody>
+	</table>
   </div>
 </body>
 </html>
