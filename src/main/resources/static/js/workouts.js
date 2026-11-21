@@ -76,33 +76,17 @@ document.addEventListener('DOMContentLoaded', () => {
 
         });
     });
-                document.addEventListener("DOMContentLoaded", function () {
-  const workoutCards = document.querySelectorAll(".card");
-
-  workoutCards.forEach(function (card) {
-    const titleElement = card.querySelector(".card-title, h5, h4");
-    const bodyElement = card.querySelector(".card-body");
-
-    if (titleElement && bodyElement && !card.querySelector(".log-workout-btn")) {
-      const workoutName = titleElement.textContent.trim();
-      const logBtn = document.createElement("a");
-      logBtn.href = "/diary?workout=" + encodeURIComponent(workoutName);
-      logBtn.className = "btn btn-outline-success btn-sm mt-2 log-workout-btn";
-      logBtn.textContent = "Record Workout";
-      bodyElement.appendChild(logBtn);
-    }
-    
-  });
-});
 document.addEventListener("DOMContentLoaded", function () {
   const searchInput = document.getElementById("exerciseSearch");
   const searchBtn = document.getElementById("searchBtn");
   const resetBtn = document.getElementById("resetFilters");
+  const noResultsMsg = document.getElementById("noResultsMsg");
 
   function runSearch() {
     const query = searchInput.value.trim().toLowerCase();
     const cards = document.querySelectorAll(".card");
     let firstMatch = null;
+    let matchCount = 0;
 
     cards.forEach(function (card) {
       const title = card.querySelector(".card-title");
@@ -110,11 +94,18 @@ document.addEventListener("DOMContentLoaded", function () {
       if (title && col) {
         const matches = query === "" || title.textContent.toLowerCase().includes(query);
         col.classList.toggle("d-none", !matches);
-        if (matches && !firstMatch && query !== "") {
-          firstMatch = col;
+        if (matches) {
+          matchCount++;
+          if (!firstMatch && query !== "") {
+            firstMatch = col;
+          }
         }
       }
     });
+
+    if (noResultsMsg) {
+      noResultsMsg.classList.toggle("d-none", matchCount > 0);
+    }
 
     if (firstMatch) {
       firstMatch.scrollIntoView({ behavior: "smooth", block: "center" });
@@ -140,6 +131,9 @@ document.addEventListener("DOMContentLoaded", function () {
       document.querySelectorAll(".col.d-none").forEach(function (col) {
         col.classList.remove("d-none");
       });
+      if (noResultsMsg) {
+        noResultsMsg.classList.add("d-none");
+      }
     });
   }
 });
