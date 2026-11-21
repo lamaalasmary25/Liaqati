@@ -21,7 +21,41 @@
             <h1 class="text-primary fw-bold">Workout Exercises</h1>
             <p class="text-muted">Choose your exercises!</p>
     </div>
+    <div class="card p-3 mb-4 shadow-sm">
+    <h6 class="fw-bold text-primary mb-3">Filter Workouts</h6>
+    <div class="row g-3 align-items-end">
+    <div class="col-md-5">
+            <label for="equipmentFilter" class="form-label fw-bold">Equipment</label>
+            <select id="equipmentFilter" class="form-select">
+            <option value="all">All Equipment</option>
+            <option value="barbell">Barbell</option>
+            <option value="dumbbells">Dumbbells</option>
+            <option value="cable machine">Cable Machine</option>
+            <option value="assisted dip machine">Assisted Dip Machine</option>
+            <option value="pec deck machine">Pec Deck Machine</option>
+            <option value="pull-up bar">Pull-up Bar</option>
+            <option value="leg press machine">Leg Press Machine</option>
+            <option value="-">-</option>
+            </select>
+</div>
+     <div class="col-md-5">
+            <label for="difficultyFilter" class="form-label fw-bold">Difficulty</label>
+            <select id="difficultyFilter" class="form-select">
+            <option value="all">All Difficulty</option>
+            <option value="beginner">Beginner</option>
+            <option value="intermediate">Intermediate</option>
+            <option value="advanced">Advanced</option>
+            </select>
+</div>
+     <div class="col-md-2">
+            <button id="resetFilters" type="button" class="btn btn-outline-secondary w-100">Reset</button>
+        </div>
+        </div>
+        </div>
 
+<div id="noResultsMessage" class="alert alert-warning text-center d-none">
+    No workouts match your selected filters.
+</div>
 
     <h3 class="text-center text-primary mb-4 mt-5">Shoulder Muscle Exercises</h3>
     <div class="row row-cols-1 row-cols-md-3 g-4">
@@ -33,6 +67,7 @@
              <h5 class="card-title text-primary fw-bold">Overhead Press</h5>
              <p class="card-text text-muted mb-2">A fundamental  exercise for building shoulder strength and size with a strong emphasis on the front muscles. </p>
              <p class="card-text mb-3"><strong>Equipment Used:</strong> Barbell - Dumbbells </p>
+             <p class="card-text mb-3"><strong>Difficulty:</strong> Intermediate</p>
                         
     <div class="mt-auto mb-3 d-flex flex-column align-items-start gap-1">
              <span class="badge bg-secondary">Reps: 10</span>
@@ -55,6 +90,8 @@
              <h5 class="card-title text-primary fw-bold">Upright Row</h5>
              <p class="card-text text-muted mb-2">An exercise for targeting the lateral muscles and trapezius, helping to broaden the shoulders and strengthen the upper back.</p>
              <p class="card-text mb-3"><strong>Equipment Used:</strong> Barbell - Dumbbells</p>
+             <p class="card-text mb-3"><strong>Difficulty:</strong> Intermediate</p>
+
                         
     <div class="mt-auto mb-3 d-flex flex-column align-items-start gap-1">
              <span class="badge bg-secondary">Reps: 10</span>
@@ -78,6 +115,8 @@
              <h5 class="card-title text-primary fw-bold">Front Raise</h5>
              <p class="card-text text-muted mb-2">An exercise that directly focuses on strengthening and defining the front shoulder muscle.</p>
              <p class="card-text mb-3"><strong>Equipment Used:</strong> Dumbbells</p>
+             <p class="card-text mb-3"><strong>Difficulty:</strong> Beginner</p>
+
                         
     <div class="mt-auto mb-3 d-flex flex-column align-items-start gap-1">
              <span class="badge bg-secondary">Reps: 12</span>
@@ -106,6 +145,8 @@
              <h5 class="card-title text-primary fw-bold">Barbell Curl</h5>
              <p class="card-text text-muted mb-2">A fundamental exercise for building biceps size and strength, helping to increase arm muscle mass.</p>
              <p class="card-text mb-3"><strong>Equipment Used:</strong> Barbell</p>
+             <p class="card-text mb-3"><strong>Difficulty:</strong> Beginner</p>
+
                         
     <div class="mt-auto mb-3 d-flex flex-column align-items-start gap-1">
              <span class="badge bg-secondary">Reps: 10</span>
@@ -128,6 +169,8 @@
              <h5 class="card-title text-primary fw-bold">Tricep Pushdown</h5>
              <p class="card-text text-muted mb-2">An exercise targeting the triceps, helping to define and strengthen the back of the arm.</p>
              <p class="card-text mb-3"><strong>Equipment Used:</strong> Cable Machine</p>
+             <p class="card-text mb-3"><strong>Difficulty:</strong> Beginner</p>
+
                         
     <div class="mt-auto mb-3 d-flex flex-column align-items-start gap-1">
              <span class="badge bg-secondary">Reps: 10</span>
@@ -151,6 +194,9 @@
              <h5 class="card-title text-primary fw-bold">Assisted Triceps Dip</h5>
              <p class="card-text text-muted mb-2">A machine-assisted exercise to safely build triceps strength and size.</p>
              <p class="card-text mb-3"><strong>Equipment Used:</strong> Assisted Dip Machine</p>
+             <p class="card-text mb-3"><strong>Difficulty:</strong> Intermediate</p>
+
+
                         
     <div class="mt-auto mb-3 d-flex flex-column align-items-start gap-1">
              <span class="badge bg-secondary">Reps: 10</span>
@@ -179,6 +225,8 @@
              <h5 class="card-title text-primary fw-bold">Incline Bench Press</h5>
              <p class="card-text text-muted mb-2">An exercise targeting the upper chest to build mass and strength.</p>
              <p class="card-text mb-3"><strong>Equipment Used:</strong> Barbell</p>
+             <p class="card-text mb-3"><strong>Difficulty:</strong> Intermediate</p>
+
                         
     <div class="mt-auto mb-3 d-flex flex-column align-items-start gap-1">
              <span class="badge bg-secondary">Reps: 12</span>
@@ -201,6 +249,8 @@
              <h5 class="card-title text-primary fw-bold">Flat Bench Press</h5>
              <p class="card-text text-muted mb-2">A fundamental exercise for building middle chest strength and size.</p>
              <p class="card-text mb-3"><strong>Equipment Used:</strong> Barbell - Dumbbells</p>
+             <p class="card-text mb-3"><strong>Difficulty:</strong> Intermediate</p>
+
                         
     <div class="mt-auto mb-3 d-flex flex-column align-items-start gap-1">
              <span class="badge bg-secondary">Reps: 12</span>
@@ -223,6 +273,8 @@
              <h5 class="card-title text-primary fw-bold">Pec Deck</h5>
              <p class="card-text text-muted mb-2">A machine-based exercise to  build the inner chest muscle.</p>
              <p class="card-text mb-3"><strong>Equipment Used:</strong> Pec Deck Machine</p>
+             <p class="card-text mb-3"><strong>Difficulty:</strong> Beginner</p>
+
                         
     <div class="mt-auto mb-3 d-flex flex-column align-items-start gap-1">
              <span class="badge bg-secondary">Reps: 12</span>
@@ -251,6 +303,8 @@
              <h5 class="card-title text-primary fw-bold">Plank</h5>
              <p class="card-text text-muted mb-2">A stability exercise to strengthen the core and improve balance.</p>
              <p class="card-text mb-3"><strong>Equipment Used:</strong> - </p>
+             <p class="card-text mb-3"><strong>Difficulty:</strong> Beginner</p>
+
                         
     <div class="mt-auto mb-3 d-flex flex-column align-items-start gap-1">
              <span class="badge bg-secondary">Duration: 60 Seconds</span>
@@ -273,6 +327,8 @@
              <h5 class="card-title text-primary fw-bold">Crunches</h5>
              <p class="card-text text-muted mb-2">An exercise focusing on strengthening the upper abs.</p>
              <p class="card-text mb-3"><strong>Equipment Used:</strong> - </p>
+             <p class="card-text mb-3"><strong>Difficulty:</strong> Beginner</p>
+
                         
     <div class="mt-auto mb-3 d-flex flex-column align-items-start gap-1">
              <span class="badge bg-secondary">Reps: 20</span>
@@ -295,6 +351,8 @@
              <h5 class="card-title text-primary fw-bold">Hanging Leg Raises</h5>
              <p class="card-text text-muted mb-2">An exercise targeting the lower abs and increasing core strength.</p>
              <p class="card-text mb-3"><strong>Equipment Used:</strong> Pull-up Bar</p>
+             <p class="card-text mb-3"><strong>Difficulty:</strong> Advanced</p>
+
                         
     <div class="mt-auto mb-3 d-flex flex-column align-items-start gap-1">
              <span class="badge bg-secondary">Reps: 15</span>
@@ -322,6 +380,8 @@
              <h5 class="card-title text-primary fw-bold">Lat Pulldown</h5>
              <p class="card-text text-muted mb-2">An exercise to widen the lats and building upper back strength.</p>
              <p class="card-text mb-3"><strong>Equipment Used:</strong> Cable Machine </p>
+             <p class="card-text mb-3"><strong>Difficulty:</strong> Beginner</p>
+
                         
     <div class="mt-auto mb-3 d-flex flex-column align-items-start gap-1">
              <span class="badge bg-secondary">Reps: 10</span>
@@ -344,6 +404,8 @@
              <h5 class="card-title text-primary fw-bold">Pull-Up</h5>
              <p class="card-text text-muted mb-2">A fundamental exercise to build strength and width in the upper back muscles.</p>
              <p class="card-text mb-3"><strong>Equipment Used:</strong> Pull-up Bar </p>
+             <p class="card-text mb-3"><strong>Difficulty:</strong> Advanced</p>
+
                         
     <div class="mt-auto mb-3 d-flex flex-column align-items-start gap-1">
              <span class="badge bg-secondary">Reps: 5</span>
@@ -366,6 +428,8 @@
              <h5 class="card-title text-primary fw-bold">Barbell Row</h5>
              <p class="card-text text-muted mb-2">An exercise to increase mid-back thickness and build muscle mass.</p>
              <p class="card-text mb-3"><strong>Equipment Used:</strong> Barbell </p>
+             <p class="card-text mb-3"><strong>Difficulty:</strong> Intermediate</p>
+
                         
     <div class="mt-auto mb-3 d-flex flex-column align-items-start gap-1">
              <span class="badge bg-secondary">Reps: 10</span>
@@ -394,7 +458,8 @@
              <h5 class="card-title text-primary fw-bold">Squats</h5>
              <p class="card-text text-muted mb-2">A fundamental exercise for building lower body strength and size.</p>
              <p class="card-text mb-3"><strong>Equipment Used:</strong> Barbell - Dumbbells </p>
-                        
+             <p class="card-text mb-3"><strong>Difficulty:</strong> Intermediate</p>
+
     <div class="mt-auto mb-3 d-flex flex-column align-items-start gap-1">
              <span class="badge bg-secondary">Reps: 10</span>
              <span class="badge bg-secondary">Sets: 3</span>
@@ -417,7 +482,8 @@
              <h5 class="card-title text-primary fw-bold">Leg Press</h5>
              <p class="card-text text-muted mb-2">A machine-based exercise to build leg muscle strength..</p>
              <p class="card-text mb-3"><strong>Equipment Used:</strong> Leg Press Machine </p>
-                        
+             <p class="card-text mb-3"><strong>Difficulty:</strong> Beginner</p>
+
     <div class="mt-auto mb-3 d-flex flex-column align-items-start gap-1">
              <span class="badge bg-secondary">Reps: 12</span>
              <span class="badge bg-secondary">Sets: 3</span>
@@ -439,6 +505,8 @@
              <h5 class="card-title text-primary fw-bold">Lunges</h5>
              <p class="card-text text-muted mb-2">An exercise that enhances balance and targets the glutes and thighs.</p>
              <p class="card-text mb-3"><strong>Equipment Used:</strong> - </p>
+             <p class="card-text mb-3"><strong>Difficulty:</strong> Beginner</p>
+
                         
     <div class="mt-auto mb-3 d-flex flex-column align-items-start gap-1">
              <span class="badge bg-secondary">Reps: 10 ( for each leg )</span>
@@ -461,5 +529,6 @@
 
     <!-- Bootstrap JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="workouts.js"></script>
 </body>
 </html>
