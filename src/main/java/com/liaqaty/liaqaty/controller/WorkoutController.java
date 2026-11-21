@@ -10,13 +10,13 @@ where the work happens */
 
 @RestController    //Combination of Response body and controller, and turns java objects into JSON
 @RequestMapping("/api/workouts")   //RequestMapping is for the common URL in all our pages
-public class WorkoutsController {
+public class WorkoutController {
 
     private final WorkoutService workoutService;
 
     //Controller needs to our service part of the program to do its job 
     //instead of making an object out of workoutService were asking Spring to make one, we used Constructor injecting
-    public WorkoutsController(WorkoutService workoutService) {
+    public WorkoutController(WorkoutService workoutService) {
         this.workoutService = workoutService;
     }
 

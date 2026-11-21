@@ -11,18 +11,57 @@
 
     <!-- Navbar -->
     <nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
-    <div class="container">
-            <a class="navbar-brand" href="#">Liaqaty</a>
+  <div class="container">
+    <a class="navbar-brand" href="/workouts">Liaqaty</a>
+    <div class="navbar-nav ms-auto">
+      <a class="nav-link" href="/warmups">Warm-ups</a>
+      <a class="nav-link" href="/workouts">Workouts</a>
+      <a class="nav-link" href="/diary">Diary</a>
+      <a class="nav-link" href="/progress">Progress</a>
+      <a class="nav-link" href="/history">History</a>
     </div>
-    </nav>
+  </div>
+</nav>
 
     <div class="container mb-5">
     <div class="text-center mb-5">
             <h1 class="text-primary fw-bold">Workout Exercises</h1>
             <p class="text-muted">Choose your exercises!</p>
+
+            <div class="row g-2 mb-4">
+  <div class="col-6 col-md-2">
+    <a href="#shouldermuscle" class="btn btn-primary text-white fw-semibold w-100 py-3">Shoulder Muscle</a>
+  </div>
+  <div class="col-6 col-md-2">
+    <a href="#armmuscle" class="btn btn-primary text-white fw-semibold w-100 py-3">Arm Muscle</a>
+  </div>
+  <div class="col-6 col-md-2">
+    <a href="#chestmuscle" class="btn btn-primary text-white fw-semibold w-100 py-3">Chest Muscle</a>
+  </div>
+  <div class="col-6 col-md-2">
+    <a href="#coremuscle" class="btn btn-primary text-white fw-semibold w-100 py-3">Core Muscle</a>
+  </div>
+  <div class="col-6 col-md-2">
+    <a href="#backmuscle" class="btn btn-primary text-white fw-semibold w-100 py-3">Back Muscle</a>
+  </div>
+  <div class="col-6 col-md-2">
+    <a href="#lowerbodymuscle" class="btn btn-primary text-white fw-semibold w-100 py-3">Lower Body Muscle</a>
+  </div>
+</div>
+
     </div>
     <div class="card p-3 mb-4 shadow-sm">
     <h6 class="fw-bold text-primary mb-3">Filter Workouts</h6>
+
+<div class="row g-3 mb-3">
+  <div class="col-md-10">
+    <input type="text" id="exerciseSearch" class="form-control" placeholder="Search exercise by name...">
+  </div>
+  <div class="col-md-2">
+    <button type="button" id="searchBtn" class="btn btn-primary w-100">Search</button>
+  </div>
+</div>
+
     <div class="row g-3 align-items-end">
     <div class="col-md-5">
             <label for="equipmentFilter" class="form-label fw-bold">Equipment</label>
@@ -57,7 +96,8 @@
     No workouts match your selected filters.
 </div>
 
-    <h3 class="text-center text-primary mb-4 mt-5">Shoulder Muscle Exercises</h3>
+
+    <h3 id="shouldermuscle" class="text-center text-primary mb-4 mt-5">Shoulder Muscle Exercises</h3>
     <div class="row row-cols-1 row-cols-md-3 g-4">
             
     <!-- Exercise 1 -->
@@ -135,7 +175,7 @@
 
         </div> <!-- نهاية قسم الكتف -->
 
-    <h3 class="text-center text-primary mb-4 mt-5">Arm Muscle Exercises</h3>
+    <h3 id="armmuscle" class="text-center text-primary mb-4 mt-5">Arm Muscle Exercises</h3>
     <div class="row row-cols-1 row-cols-md-3 g-4">
 
     <!-- Exercise 1 -->
@@ -215,7 +255,7 @@
 
         </div> <!-- نهاية قسم الذراع -->
 
-<h3 class="text-center text-primary mb-4 mt-5">Chest Muscle Exercises</h3>
+<h3 id="chestmuscle" class="text-center text-primary mb-4 mt-5">Chest Muscle Exercises</h3>
     <div class="row row-cols-1 row-cols-md-3 g-4">
 
     <!-- Exercise 1 -->
@@ -293,7 +333,7 @@
 
         </div> <!-- نهاية قسم الصدر -->
     
-    <h3 class="text-center text-primary mb-4 mt-5">Core Muscle Exercises</h3>
+    <h3 id="coremuscle" class="text-center text-primary mb-4 mt-5">Core Muscle Exercises</h3>
     <div class="row row-cols-1 row-cols-md-3 g-4">
 
     <!-- Exercise 1 -->
@@ -370,7 +410,7 @@
 
         </div> <!-- نهاية قسم البطن -->
 
-    <h3 class="text-center text-primary mb-4 mt-5">Back Muscle Exercises</h3>
+    <h3 id="backmuscle" class="text-center text-primary mb-4 mt-5">Back Muscle Exercises</h3>
     <div class="row row-cols-1 row-cols-md-3 g-4">
 
     <!-- Exercise 1 -->
@@ -448,7 +488,7 @@
 
         </div> <!-- نهاية قسم الظهر -->
 
-    <h3 class="text-center text-primary mb-4 mt-5">Lower Body Muscle Exercises</h3>
+    <h3 id="lowerbodymuscle" class="text-center text-primary mb-4 mt-5">Lower Body Muscle Exercises</h3>
     <div class="row row-cols-1 row-cols-md-3 g-4">
 
     <!-- Exercise 1 -->
@@ -532,3 +572,4 @@
     <script src="../static/js/workouts.js" th:src="@{/js/workouts.js}"></script>
 </body>
 </html>
+

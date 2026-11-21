@@ -73,5 +73,73 @@ document.addEventListener('DOMContentLoaded', () => {
             equipmentFilter.value = 'all';
             difficultyFilter.value = 'all';
             applyFilters();
+
         });
     });
+                document.addEventListener("DOMContentLoaded", function () {
+  const workoutCards = document.querySelectorAll(".card");
+
+  workoutCards.forEach(function (card) {
+    const titleElement = card.querySelector(".card-title, h5, h4");
+    const bodyElement = card.querySelector(".card-body");
+
+    if (titleElement && bodyElement && !card.querySelector(".log-workout-btn")) {
+      const workoutName = titleElement.textContent.trim();
+      const logBtn = document.createElement("a");
+      logBtn.href = "/diary?workout=" + encodeURIComponent(workoutName);
+      logBtn.className = "btn btn-outline-success btn-sm mt-2 log-workout-btn";
+      logBtn.textContent = "Record Workout";
+      bodyElement.appendChild(logBtn);
+    }
+    
+  });
+});
+document.addEventListener("DOMContentLoaded", function () {
+  const searchInput = document.getElementById("exerciseSearch");
+  const searchBtn = document.getElementById("searchBtn");
+  const resetBtn = document.getElementById("resetFilters");
+
+  function runSearch() {
+    const query = searchInput.value.trim().toLowerCase();
+    const cards = document.querySelectorAll(".card");
+    let firstMatch = null;
+
+    cards.forEach(function (card) {
+      const title = card.querySelector(".card-title");
+      const col = card.closest(".col");
+      if (title && col) {
+        const matches = query === "" || title.textContent.toLowerCase().includes(query);
+        col.classList.toggle("d-none", !matches);
+        if (matches && !firstMatch && query !== "") {
+          firstMatch = col;
+        }
+      }
+    });
+
+    if (firstMatch) {
+      firstMatch.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+  }
+
+  if (searchBtn) {
+    searchBtn.addEventListener("click", runSearch);
+  }
+
+  if (searchInput) {
+    searchInput.addEventListener("keydown", function (e) {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        runSearch();
+      }
+    });
+  }
+
+  if (resetBtn && searchInput) {
+    resetBtn.addEventListener("click", function () {
+      searchInput.value = "";
+      document.querySelectorAll(".col.d-none").forEach(function (col) {
+        col.classList.remove("d-none");
+      });
+    });
+  }
+});

@@ -61,5 +61,20 @@
 	    </button>
 
 	</form>
+	<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const params = new URLSearchParams(window.location.search);
+    const workoutName = params.get("workout");
+    if (workoutName) {
+      const select = document.getElementById("workoutId");
+      for (let i = 0; i < select.options.length; i++) {
+        if (select.options[i].text.trim().toLowerCase() === workoutName.trim().toLowerCase()) {
+          select.selectedIndex = i;
+          break;
+        }
+      }
+    }
+  });
+</script>
 </body>
 </html>
