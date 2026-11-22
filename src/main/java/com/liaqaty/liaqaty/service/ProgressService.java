@@ -1,56 +1,53 @@
-
-package com.liaqaty.liaqaty.service;
-import com.liaqaty.liaqaty.DTO.AchievementSummary;
-import com.liaqaty.liaqaty.DTO.BadgeDTO;
-import com.liaqaty.liaqaty.DTO.ProgressDTO;
 import java.time.LocalDate;
+import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+
 import org.springframework.stereotype.Service;
+
+import com.liaqaty.liaqaty.DTO.AchievementSummary;
+import com.liaqaty.liaqaty.DTO.BadgeDTO;
+import com.liaqaty.liaqaty.DTO.ProgressDTO;
+import com.liaqaty.liaqaty.DTO.WorkoutLogDTO;
 import com.liaqaty.liaqaty.entity.WorkoutLog;
 import com.liaqaty.liaqaty.repository.WorkoutLogRepository;
-import java.util.Collections;
-import com.liaqaty.liaqaty.DTO.WorkoutLogDTO;
-import com.liaqaty.liaqaty.DTO.AchievementSummary;
-import com.liaqaty.liaqaty.DTO.ProgressDTO;
+
 @Service
 public class ProgressService {
 
     private final WorkoutLogRepository workoutLogRepository;
-    //Constructor Injection, Spring makes workoutLogRepository object and add its dependencies 
+
     public ProgressService(WorkoutLogRepository workoutLogRepository) {
         this.workoutLogRepository = workoutLogRepository;
     }
 
-    //Get all workout logs belonging to a user
     public List<WorkoutLog> getUserLogs(Integer userId) {
-        return workoutLogRepository
-                .findByUser_UserIdOrderByCompletionDateDesc(userId);
+        return workoutLogRepository.findByUser_UserIdOrderByCompletionDateDesc(userId);
     }
 
-    //Calculate the total workout minutes
     public int getTotalMinutes(Integer userId) {
         List<WorkoutLog> logs = getUserLogs(userId);
         int totalMinutes = 0;
         for (WorkoutLog log : logs) {
-            totalMinutes += log.getDurationMinutes(); //from entity to get it from SQL
+            if (log.getDurationMinutes() != null) {
+                totalMinutes += log.getDurationMinutes();
+            }
         }
         return totalMinutes;
     }
 
-    //Calculate the minutes remaining until the next milestone
     public int getRemainingMinutes(Integer userId) {
-
         int totalMinutes = getTotalMinutes(userId);
-
-        return 40 - (totalMinutes % 40); //the left over 40 minutes after getting a badge for 40 minutes
+        int remainder = totalMinutes % 40;
+        return remainder == 0 ? 40 : 40 - remainder;
     }
-    //Calculate progress toward the next 40-minute milestone
+
     public int getMilestoneProgress(Integer userId) {
         int totalMinutes = getTotalMinutes(userId);
-        return (totalMinutes % 40) * 100 / 40;
+        return ((totalMinutes % 40) * 100) / 40;
     }
+
     public int calculateStreak(Set<LocalDate> workoutDays, LocalDate today) {
         if (workoutDays == null || workoutDays.isEmpty()) {
             return 0;
@@ -80,35 +77,19 @@ public class ProgressService {
                 ))
                 .toList();
     }
-    // Calculate the current consecutive workout-day streak
+
     public int getCurrentStreak(Integer userId) {
         List<WorkoutLog> logs = getUserLogs(userId);
         Set<LocalDate> workoutDays = new HashSet<>();
         for (WorkoutLog log : logs) {
-            workoutDays.add(log.getCompletionDate().toLocalDate()); //only get dthe date
+            if (log.getCompletionDate() != null) {
+                workoutDays.add(log.getCompletionDate().toLocalDate());
+            }
         }
-        if (workoutDays.isEmpty()) {
-            return 0; //no streak if there is no workout
-        }
+        return calculateStreak(workoutDays, LocalDate.now());
+    }
 
-        LocalDate latestDay = workoutDays.stream()
-                .max(LocalDate::compareTo) //only get recent date
-                .get();
-
-        LocalDate today = LocalDate.now();
-        //A streak is still current if the latest workout was today or yesterday
-        if (latestDay.isBefore(today.minusDays(1))) {
-            return 0;
-        }
-        int streak = 0;
-        LocalDate checkDay = latestDay;
-        while (workoutDays.contains(checkDay)) {
-            streak++;
-            checkDay = checkDay.minusDays(1);
-        }
-
-        return streak;
-    } public AchievementSummary calculateAchievements(int totalMinutes, int currentStreak, boolean userRegistered) {
+    public AchievementSummary calculateAchievements(int totalMinutes, int currentStreak, boolean userRegistered) {
         int joinEarned = userRegistered ? 1 : 0;
         int doingGreatEarned = currentStreak / 3;
         int goingStrongEarned = currentStreak / 10;
@@ -133,8 +114,8 @@ public class ProgressService {
 
         return new AchievementSummary(badges, earnedBadges, totalPoints);
     }
-    public ProgressDTO getUserProgress(Integer userId) {
 
+    public ProgressDTO getUserProgress(Integer userId) {
         int totalMinutes = getTotalMinutes(userId);
         int remainingMinutes = getRemainingMinutes(userId);
         double milestoneProgress = getMilestoneProgress(userId);
@@ -150,4 +131,4 @@ public class ProgressService {
                 summary.totalPoints(),
                 summary.earnedBadges()
         );
-    }}
+    }
