@@ -1,8 +1,12 @@
 package com.liaqaty.liaqaty.controller;
+
+import java.util.Collections;
 import java.util.List;
+
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+
 import com.liaqaty.liaqaty.entity.WorkoutLog;
 import com.liaqaty.liaqaty.service.AuthenticatedUserService;
 import com.liaqaty.liaqaty.service.WorkoutService;
@@ -22,8 +26,14 @@ public class HistoryPageController {
 
     @GetMapping("/history")
     public String showHistory(Model model) {
-        Integer userId = authenticatedUserService.getCurrentUserId();
-        List<WorkoutLog> workoutLogs = workoutService.getUserWorkoutHistory(userId);
+        List<WorkoutLog> workoutLogs = Collections.emptyList();
+
+        try {
+            Integer userId = authenticatedUserService.getCurrentUserId();
+            workoutLogs = workoutService.getUserWorkoutHistory(userId);
+        } catch (IllegalStateException ignored) {
+            return "redirect:/login";
+        }
 
         model.addAttribute("logs", workoutLogs);
         model.addAttribute("total", workoutLogs.size());
