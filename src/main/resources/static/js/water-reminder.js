@@ -1,6 +1,7 @@
 
 let waterSeconds = 0;
 let waterInterval = null;
+let reminderDuration = 0;
 
 function updateWaterDisplay() {
     let minutes = Math.floor(waterSeconds / 60);
@@ -11,8 +12,28 @@ function updateWaterDisplay() {
         String(seconds).padStart(2, "0");
 }
 
-document.getElementById("waterStart").addEventListener("click", function() {
+function startWaterTimer() {
+    if (waterInterval !== null) return;
 
+    waterInterval = setInterval(function() {
+        if (waterSeconds > 0) {
+            waterSeconds--;
+            updateWaterDisplay();
+        } else {
+            clearInterval(waterInterval);
+            waterInterval = null;
+
+            alert("Time to drink water!");
+
+            waterSeconds = reminderDuration;
+            updateWaterDisplay();
+
+            startWaterTimer();
+        }
+    }, 1000);
+}
+
+document.getElementById("waterStart").addEventListener("click", function() {
     if (waterInterval !== null) return;
 
     if (waterSeconds <= 0) {
@@ -23,20 +44,12 @@ document.getElementById("waterStart").addEventListener("click", function() {
             return;
         }
 
-        waterSeconds = minutes * 60;
+        reminderDuration = minutes * 60;
+        waterSeconds = reminderDuration;
         updateWaterDisplay();
     }
 
-    waterInterval = setInterval(function() {
-        if (waterSeconds > 0) {
-            waterSeconds--;
-            updateWaterDisplay();
-        } else {
-            clearInterval(waterInterval);
-            waterInterval = null;
-            alert("Time to drink water!");
-        }
-    }, 1000);
+    startWaterTimer();
 });
 
 document.getElementById("waterPause").addEventListener("click", function() {
@@ -48,6 +61,7 @@ document.getElementById("waterReset").addEventListener("click", function() {
     clearInterval(waterInterval);
     waterInterval = null;
     waterSeconds = 0;
+    reminderDuration = 0;
 
     document.getElementById("waterMinutes").value = "";
     updateWaterDisplay();
