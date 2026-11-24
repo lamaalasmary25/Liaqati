@@ -35,8 +35,8 @@ public class DiaryPageController {
         try {
             Integer userId = authenticatedUserService.getCurrentUserId();
             model.addAttribute("history", workoutService.getUserWorkoutHistory(userId));
-        } catch (IllegalStateException ignored) {
-            
+        } catch (IllegalStateException ex) {
+            return "redirect:/login";
         }
 
         return "diary";
