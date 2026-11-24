@@ -1,50 +1,30 @@
-
 package com.liaqaty.liaqaty.controller;
 
-import java.util.List;
-
-import org.springframework.stereotype.Controller;
-import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
 
-import com.liaqaty.liaqaty.entity.WorkoutLog;
+import com.liaqaty.liaqaty.DTO.ProgressDTO;
+import com.liaqaty.liaqaty.service.AuthenticatedUserService;
 import com.liaqaty.liaqaty.service.ProgressService;
 
-@Controller
-@RequestMapping("/progress")
+@RestController
+@RequestMapping("/api/progress")
 public class ProgressController {
 
-    private final ProgressService ProgressService;
+    private final ProgressService progressService;
+    private final AuthenticatedUserService authenticatedUserService;
 
-    public ProgressController(ProgressService ProgressService) {
-        this.ProgressService = ProgressService;
+    public ProgressController(
+            ProgressService progressService,
+            AuthenticatedUserService authenticatedUserService) {
+        this.progressService = progressService;
+        this.authenticatedUserService = authenticatedUserService;
     }
 
-    @GetMapping("/{userId}")
-    public String showProgress(@PathVariable Integer userId, Model model) {
-
-        List<WorkoutLog> logs = ProgressService.getUserLogs(userId);
-
-        model.addAttribute("logs", logs);
-        model.addAttribute("totalMinutes",
-                ProgressService.getTotalMinutes(userId));
-
-        model.addAttribute("remainingMinutes",
-                ProgressService.getRemainingMinutes(userId));
-
-        model.addAttribute("milestoneProgress",
-                ProgressService.getMilestoneProgress(userId));
-
-        model.addAttribute("currentStreak",
-                ProgressService.getCurrentStreak(userId));
-
-        // Temporary values until badge implementation is integrated
-        model.addAttribute("totalPoints", 0);
-        model.addAttribute("earnedBadges", 0);
-        model.addAttribute("badges", List.of());
-
-        return "progress";
+    @GetMapping
+    public ProgressDTO getUserProgress() {
+        Integer userId = authenticatedUserService.getCurrentUserId();
+        return progressService.getUserProgress(userId);
     }
 }

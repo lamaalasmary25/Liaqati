@@ -11,6 +11,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.liaqaty.liaqaty.entity.WorkoutLog;
+import com.liaqaty.liaqaty.service.AuthenticatedUserService;
 import com.liaqaty.liaqaty.service.WorkoutService;
 
 @RestController
@@ -18,31 +19,31 @@ import com.liaqaty.liaqaty.service.WorkoutService;
 public class DiaryController {
 
     private final WorkoutService workoutService;
+    private final AuthenticatedUserService authenticatedUserService;
 
-    public DiaryController(WorkoutService workoutService) {
+    public DiaryController(
+            WorkoutService workoutService,
+            AuthenticatedUserService authenticatedUserService) {
         this.workoutService = workoutService;
+        this.authenticatedUserService = authenticatedUserService;
     }
 
-   
-    //when a post request happens, execute this and save a workout log
     @PostMapping
     public WorkoutLog saveWorkoutLog(
-    		//extract the data from the post request and store it here
-    		@RequestParam Integer userId,
             @RequestParam Integer workoutId,
             @RequestParam Integer durationMinutes,
             @RequestParam LocalDate date,
             @RequestParam LocalTime time) {
-        
-    	LocalDateTime completionDate = LocalDateTime.of(date, time);
-    	//then hand it in services with this, and service can handle the logic of our program
-        return workoutService.saveWorkoutLog( userId,
-                 workoutId,
-                 durationMinutes
-                );
-        
-        
-    }  
-        
-    }
 
+        Integer userId = authenticatedUserService.getCurrentUserId();
+
+        LocalDateTime completionDate = LocalDateTime.of(date, time);
+
+        return workoutService.saveWorkoutLog(
+                userId,
+                workoutId,
+                durationMinutes,
+                completionDate
+        );
+    }
+}

@@ -1,39 +1,44 @@
 package com.liaqaty.liaqaty.controller;
-import com.liaqaty.liaqaty.entity.Workout;
-import com.liaqaty.liaqaty.entity.WorkoutLog;
-import com.liaqaty.liaqaty.service.WorkoutService;
-import org.springframework.web.bind.annotation.*;
+
 import java.util.List;
 
-/*this is our workoutController, its main goal is to receive requests from the front end and then pass it our Services/Workout Services
-where the work happens */
+import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.server.ResponseStatusException;
 
-@RestController    //Combination of Response body and controller, and turns java objects into JSON
-@RequestMapping("/api/workouts")   //RequestMapping is for the common URL in all our pages
+import com.liaqaty.liaqaty.entity.Workout;
+import com.liaqaty.liaqaty.entity.WorkoutLog;
+import com.liaqaty.liaqaty.service.AuthenticatedUserService;
+import com.liaqaty.liaqaty.service.WorkoutService;
+
+@RestController
+@RequestMapping("/api/workouts")
 public class WorkoutController {
 
     private final WorkoutService workoutService;
+    private final AuthenticatedUserService authenticatedUserService;
 
-    //Controller needs to our service part of the program to do its job 
-    //instead of making an object out of workoutService were asking Spring to make one, we used Constructor injecting
-    public WorkoutController(WorkoutService workoutService) {
+    public WorkoutController(
+            WorkoutService workoutService,
+            AuthenticatedUserService authenticatedUserService) {
         this.workoutService = workoutService;
+        this.authenticatedUserService = authenticatedUserService;
     }
 
-    //When GET is used in this URL get the list of all workouts because we want to retrieve all workouts
     @GetMapping
     public List<Workout> getAllWorkouts() {
         return workoutService.getAllWorkouts();
     }
 
-    //Get user's workout history with the place holder, cause each user has its own history
     @GetMapping("/history/{userId}")
-    public List<WorkoutLog> getUserWorkoutHistory(
-    		// path variable means part of the URL is dynamic--the id part. its takes it from the URL
-            @PathVariable Integer userId) {
-    	
+    public List<WorkoutLog> getUserWorkoutHistory(@PathVariable Integer userId) {
+        Integer currentUserId = authenticatedUserService.getCurrentUserId();
+        if (!currentUserId.equals(userId)) {
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Access denied to another user's history");
+        }
         return workoutService.getUserWorkoutHistory(userId);
     }
-
-    
 }
