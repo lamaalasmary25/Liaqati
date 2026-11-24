@@ -38,27 +38,11 @@ public class DiaryController {
     	//then hand it in services with this, and service can handle the logic of our program
         return workoutService.saveWorkoutLog( userId,
                  workoutId,
-                 durationMinutes,
-                completionDate);
+                 durationMinutes
+                );
         
+        
+    }  
         
     }
-}
 
-    public WorkoutLog saveWorkoutLog(
-    		//extract the data from the post request and store it here
-    		@RequestParam Integer userId,
-            @RequestParam Integer workoutId,
-            @RequestParam Integer durationMinutes,
-            @RequestParam LocalDate date,
-            @RequestParam LocalTime time) {
-        //then save it in  services
-    	LocalDateTime completionDate = LocalDateTime.of(date, time);
-        return workoutService.saveWorkoutLog( userId,
-                 workoutId,
-                 durationMinutes,
-                completionDate);
-        
-        
-    }
-}

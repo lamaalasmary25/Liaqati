@@ -14,31 +14,31 @@ import com.liaqaty.liaqaty.service.ProgressService;
 
 @Controller
 @RequestMapping("/progress")
-public class progressController {
+public class ProgressController {
 
-    private final ProgressService progressService;
+    private final ProgressService ProgressService;
 
-    public progressController(ProgressService progressService) {
-        this.progressService = progressService;
+    public ProgressController(ProgressService ProgressService) {
+        this.ProgressService = ProgressService;
     }
 
     @GetMapping("/{userId}")
     public String showProgress(@PathVariable Integer userId, Model model) {
 
-        List<WorkoutLog> logs = progressService.getUserLogs(userId);
+        List<WorkoutLog> logs = ProgressService.getUserLogs(userId);
 
         model.addAttribute("logs", logs);
         model.addAttribute("totalMinutes",
-                progressService.getTotalMinutes(userId));
+                ProgressService.getTotalMinutes(userId));
 
         model.addAttribute("remainingMinutes",
-                progressService.getRemainingMinutes(userId));
+                ProgressService.getRemainingMinutes(userId));
 
         model.addAttribute("milestoneProgress",
-                progressService.getMilestoneProgress(userId));
+                ProgressService.getMilestoneProgress(userId));
 
         model.addAttribute("currentStreak",
-                progressService.getCurrentStreak(userId));
+                ProgressService.getCurrentStreak(userId));
 
         // Temporary values until badge implementation is integrated
         model.addAttribute("totalPoints", 0);
