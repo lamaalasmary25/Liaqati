@@ -6,7 +6,43 @@
     <title>Workouts - Liaqaty</title>
     <!-- Bootstrap CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+  [data-tip] {
+    position: relative;
+  }
+
+  [data-tip]::after {
+    content: attr(data-tip);
+    position: absolute;
+    bottom: calc(100% + 3px);
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #6c757d;
+    color: #ffffff;
+    padding: 2px 7px;
+    border-radius: 4px;
+    font-size: 10px;
+    line-height: 1.2;
+    white-space: nowrap;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+    z-index: 1000;
+  }
+
+  .log-workout-btn[data-tip]::after {
+    bottom: auto;
+    top: calc(100% + 4px);
+  }
+
+  [data-tip]:hover::after {
+    opacity: 1;
+    visibility: visible;
+  }
+</style>
 </head>
+
 <body class="bg-light">
 
     <!-- Navbar -->
@@ -117,9 +153,15 @@
              <span class="badge bg-secondary">Sets: 4</span>
              <span class="badge bg-secondary">Rest: 100 - 120 Seconds</span>
     </div>
-<button type="button" class="btn btn-primary w-100" onclick="this.nextElementSibling.classList.toggle('d-none')">View Instructions</button>
+<button type="button" class="btn btn-primary w-100" data-tip=" "onclick="this.nextElementSibling.classList.toggle('d-none')">View Instructions</button>
 
 <div class="d-none mt-2 p-2 border rounded bg-light text-center">
+<ul class="list-unstyled small text-muted text-start d-flex flex-column gap-2 mb-3">
+  <li>- Stand with feet under your hips and knees slightly bent, or sit upright with your back supported.</li>
+  <li>- Hold the barbell or dumbbells at shoulder height with your core engaged and shoulders relaxed.</li>
+  <li>- Exhale as you push the weight straight overhead until your arms are extended.</li>
+  <li>- Lower the weight slowly back to shoulder level with control before the next rep.</li>
+</ul>
     <img src="../static/images/overheadpress.jpg" th:src="@{/images/overheadpress.jpg}" alt="Exercise Image" width="250" class="img-fluid rounded">
 </div>
     </div>
@@ -144,6 +186,12 @@
 <button type="button" class="btn btn-primary w-100" onclick="this.nextElementSibling.classList.toggle('d-none')">View Instructions</button>
 
 <div class="d-none mt-2 p-2 border rounded bg-light text-center">
+<ul class="list-unstyled small text-muted text-start d-flex flex-column gap-2 mb-3">
+  <li>- Stand upright with your feet shoulder-width apart and hold the barbell or dumbbells in front of your thighs with an overhand grip.</li>
+  <li>- Keep your chest up and core engaged then hands slightly narrower than shoulder-width.</li>
+  <li>- Exhale as you pull the weight straight up close to your body, leading with your elbows until they reach shoulder height.</li>
+  <li>- Lower the weight slowly back to the starting position with control.</li>
+</ul>
     <img src="../static/images/uprightrow1.jpg" th:src="@{/images/uprightrow1.jpg}" alt="Exercise Image" width="150" class="img-fluid rounded me-1">
     <img src="../static/images/uprightrow2.jpg" th:src="@{/images/uprightrow2.jpg}" alt="Exercise Image" width="150" class="img-fluid rounded">
 </div>
@@ -169,6 +217,12 @@
 <button type="button" class="btn btn-primary w-100" onclick="this.nextElementSibling.classList.toggle('d-none')">View Instructions</button>
 
 <div class="d-none mt-2 p-2 border rounded bg-light text-center">
+<ul class="list-unstyled small text-muted text-start d-flex flex-column gap-2 mb-3">
+  <li>- Stand upright with your feet shoulder-width apart and hold the dumbbells or barbell in front of your thighs with palms facing down.</li>
+  <li>- Keep your core engaged and back straight then slight bend in your elbows.</li>
+  <li>- Exhale as you raise the weight straight in front of you until your arms reach shoulder height.</li>
+  <li>- Lower the weight slowly back down to the starting position with control.</li>
+</ul>
     <img src="../static/images/frontraise1.jpg" th:src="@{/images/frontraise1.jpg}" alt="Exercise Image" width="115" class="img-fluid rounded me-1">
     <img src="../static/images/frontraise2.jpg" th:src="@{/images/frontraise2.jpg}" alt="Exercise Image" width="115" class="img-fluid rounded">
 </div>
@@ -199,6 +253,12 @@
     <button type="button" class="btn btn-primary w-100" onclick="this.nextElementSibling.classList.toggle('d-none')">View Instructions</button>
 
 <div class="d-none mt-2 p-2 border rounded bg-light text-center">
+<ul class="list-unstyled small text-muted text-start d-flex flex-column gap-2 mb-3">
+  <li>- Stand upright with feet shoulder-width apart and hold the barbell with an underhand grip at shoulder width.</li>
+  <li>- Keep your elbows tucked close to your torso then back straight and core engaged.</li>
+  <li>- Exhale as you curl the barbell up toward your shoulders without swinging your body.</li>
+  <li>- Lower the barbell slowly back down to the starting position with control.</li>
+</ul>
     <img src="../static/images/barbellcurl.jpg" th:src="@{/images/barbellcurl.jpg}" alt="Exercise Image" width="250" class="img-fluid rounded">
 </div>
     </div>
@@ -223,6 +283,12 @@
 <button type="button" class="btn btn-primary w-100" onclick="this.nextElementSibling.classList.toggle('d-none')">View Instructions</button>
 
 <div class="d-none mt-2 p-2 border rounded bg-light text-center">
+<ul class="list-unstyled small text-muted text-start d-flex flex-column gap-2 mb-3">
+  <li>- Stand upright facing the cable machine with feet shoulder-width apart and grip the bar or rope with palms facing down.</li>
+  <li>- Keep your elbows tucked close to your sides then chest up and core engaged.</li>
+  <li>- Exhale as you push the attachment straight down until your arms are fully extended.</li>
+  <li>- Return the attachment slowly back to chest height with control while keeping your upper arms still.</li>
+</ul>
     <img src="../static/images/triceppushdown1.jpg" th:src="@{/images/triceppushdown1.jpg}" alt="Exercise Image" width="150" class="img-fluid rounded me-1">
     <img src="../static/images/triceppushdown2.jpg" th:src="@{/images/triceppushdown2.jpg}" alt="Exercise Image" width="150" class="img-fluid rounded">
 </div>
@@ -249,6 +315,12 @@
 <button type="button" class="btn btn-primary w-100" onclick="this.nextElementSibling.classList.toggle('d-none')">View Instructions</button>
 
 <div class="d-none mt-2 p-2 border rounded bg-light text-center">
+<ul class="list-unstyled small text-muted text-start d-flex flex-column gap-2 mb-3">
+  <li>- grip the parallel bars with your palms facing inward.</li>
+  <li>- Keep your torso upright then shoulders down and core engaged with your arms extended.</li>
+  <li>- Inhale as you slowly bend your elbows to lower your body until your upper arms are parallel to the floor.</li>
+  <li>- Exhale as you press through your palms to return to the starting position with control.</li>
+</ul>
     <img src="../static/images/assistedtricepsdip1.jpg" th:src="@{/images/assistedtricepsdip1.jpg}" alt="Exercise Image" width="115" class="img-fluid rounded me-1">
     <img src="../static/images/assistedtricepsdip2.jpg" th:src="@{/images/assistedtricepsdip2.jpg}" alt="Exercise Image" width="115" class="img-fluid rounded">
 </div>
@@ -279,6 +351,12 @@
 <button type="button" class="btn btn-primary w-100" onclick="this.nextElementSibling.classList.toggle('d-none')">View Instructions</button>
 
 <div class="d-none mt-2 p-2 border rounded bg-light text-center">
+<ul class="list-unstyled small text-muted text-start d-flex flex-column gap-2 mb-3">
+  <li>- Lie back on an incline bench with your feet flat on the floor and grip the barbell or dumbbells slightly wider than shoulder-width.</li>
+  <li>- Keep your shoulder blades pulled back then core engaged and hold the weight directly above your upper chest.</li>
+  <li>- Inhale as you lower the weight slowly down toward your upper chest with control.</li>
+  <li>- Exhale as you press the weight straight back up until your arms are extended.</li>
+</ul>
     <img src="../static/images/inclinebenchpress.jpg" th:src="@{/images/inclinebenchpress.jpg}" alt="Exercise Image" width="250" class="img-fluid rounded">
 </div>
     </div>
@@ -303,6 +381,12 @@
 <button type="button" class="btn btn-primary w-100" onclick="this.nextElementSibling.classList.toggle('d-none')">View Instructions</button>
 
 <div class="d-none mt-2 p-2 border rounded bg-light text-center">
+<ul class="list-unstyled small text-muted text-start d-flex flex-column gap-2 mb-3">
+  <li>- Lie flat on the bench with your feet planted on the floor and grip the barbell or dumbbells slightly wider than shoulder-width.</li>
+  <li>- Keep your shoulder blades pulled back then chest up and core engaged as you lift the weight above your chest.</li>
+  <li>- Inhale as you lower the weight slowly down toward the middle of your chest with control.</li>
+  <li>- Exhale as you press the weight straight back up until your arms are extended.</li>
+</ul>
     <img src="../static/images/flatbenchpress.jpg" th:src="@{/images/flatbenchpress.jpg}" alt="Exercise Image" width="250" class="img-fluid rounded">
 </div>
     </div>
@@ -327,6 +411,12 @@
 <button type="button" class="btn btn-primary w-100" onclick="this.nextElementSibling.classList.toggle('d-none')">View Instructions</button>
 
 <div class="d-none mt-2 p-2 border rounded bg-light text-center">
+<ul class="list-unstyled small text-muted text-start d-flex flex-column gap-2 mb-3">
+  <li>- Sit with your back flat against the pad and adjust the seat so the handles align with your chest.</li>
+  <li>- Grip the handles with a slight bend in your elbows then keeping your chest up and shoulders back.</li>
+  <li>- Exhale as you bring the handles together in front of your chest and squeezing your chest muscles.</li>
+  <li>- Return the handles slowly back to the starting position with control.</li>
+</ul>
     <img src="../static/images/pecdack1.jpg" th:src="@{/images/pecdack1.jpg}" alt="Exercise Image" width="150" class="img-fluid rounded me-1">
     <img src="../static/images/pecdack2.jpg" th:src="@{/images/pecdack2.jpg}" alt="Exercise Image" width="150" class="img-fluid rounded">
 </div>
@@ -357,6 +447,12 @@
 <button type="button" class="btn btn-primary w-100" onclick="this.nextElementSibling.classList.toggle('d-none')">View Instructions</button>
 
 <div class="d-none mt-2 p-2 border rounded bg-light text-center">
+<ul class="list-unstyled small text-muted text-start d-flex flex-column gap-2 mb-3">
+  <li>- Start face down on the floor with your forearms flat and elbows directly under your shoulders then toes tucked.</li>
+  <li>- Lift your body into a straight line from your head to your heels.</li>
+  <li>- Keep your core and glutes engaged so your hips stay level without sagging or rising.</li>
+  <li>- Hold this position while breathing steadily for the target duration.</li>
+</ul>
     <img src="../static/images/plank.jpg" th:src="@{/images/plank.jpg}" alt="Exercise Image" width="250" class="img-fluid rounded">
 </div>
     </div>
@@ -381,6 +477,12 @@
 <button type="button" class="btn btn-primary w-100" onclick="this.nextElementSibling.classList.toggle('d-none')">View Instructions</button>
 
 <div class="d-none mt-2 p-2 border rounded bg-light text-center">
+<ul class="list-unstyled small text-muted text-start d-flex flex-column gap-2 mb-3">
+  <li>- Lie flat on your back with your knees bent and feet planted on the floor then hands lightly behind your head or across your chest.</li>
+  <li>- Keep your lower back pressed into the floor and avoid pulling on your neck.</li>
+  <li>- Exhale as you engage your abs to lift your head and shoulder blades off the floor.</li>
+  <li>- Lower your upper body slowly back down to the starting position with control.</li>
+</ul>
     <img src="../static/images/crunches.jpg" th:src="@{/images/crunches.jpg}" alt="Exercise Image" width="250" class="img-fluid rounded">
 </div>
     </div>
@@ -405,6 +507,12 @@
 <button type="button" class="btn btn-primary w-100" onclick="this.nextElementSibling.classList.toggle('d-none')">View Instructions</button>
 
 <div class="d-none mt-2 p-2 border rounded bg-light text-center">
+<ul class="list-unstyled small text-muted text-start d-flex flex-column gap-2 mb-3">
+  <li>- Hang from a pull-up bar with an overhand grip at shoulder width and your legs extended straight down.</li>
+  <li>- Keep your shoulders pulled down then core engaged and avoid swinging your body.</li>
+  <li>- Exhale as you raise your legs up until they are parallel to the floor or higher.</li>
+  <li>- Lower your legs slowly back to the starting position with control.</li>
+</ul>
     <img src="../static/images/hanginglegraises.jpg" th:src="@{/images/hanginglegraises.jpg}" alt="Exercise Image" width="250" class="img-fluid rounded">
 </div>
     </div>
@@ -434,6 +542,12 @@
 <button type="button" class="btn btn-primary w-100" onclick="this.nextElementSibling.classList.toggle('d-none')">View Instructions</button>
 
 <div class="d-none mt-2 p-2 border rounded bg-light text-center">
+<ul class="list-unstyled small text-muted text-start d-flex flex-column gap-2 mb-3">
+  <li>- Sit with your thighs secured under the pad and grip the wide bar slightly wider than shoulder-width with palms facing forward.</li>
+  <li>- Keep your chest up then core engaged and lean back slightly.</li>
+  <li>- Exhale as you pull the bar down toward your upper chest while squeezing your shoulder blades down and together.</li>
+  <li>- Return the bar slowly back up until your arms are extended with control.</li>
+</ul>
     <img src="../static/images/latpulldown.jpg" th:src="@{/images/latpulldown.jpg}" alt="Exercise Image" width="250" class="img-fluid rounded">
 </div>
     </div>
@@ -458,6 +572,12 @@
 <button type="button" class="btn btn-primary w-100" onclick="this.nextElementSibling.classList.toggle('d-none')">View Instructions</button>
 
 <div class="d-none mt-2 p-2 border rounded bg-light text-center">
+<ul class="list-unstyled small text-muted text-start d-flex flex-column gap-2 mb-3">
+  <li>- Grip the pull-up bar slightly wider than shoulder-width with palms facing away and hang with your arms fully extended.</li>
+  <li>- Engage your core and pull your shoulder blades down before starting the movement.</li>
+  <li>- Exhale as you pull your body upward until your chin clears the bar.</li>
+  <li>- Lower yourself slowly back to a full hang with control.</li>
+</ul>
     <img src="../static/images/pullup.jpg" th:src="@{/images/pullup.jpg}" alt="Exercise Image" width="250" class="img-fluid rounded">
 </div>
     </div>
@@ -482,6 +602,12 @@
 <button type="button" class="btn btn-primary w-100" onclick="this.nextElementSibling.classList.toggle('d-none')">View Instructions</button>
 
 <div class="d-none mt-2 p-2 border rounded bg-light text-center">
+<ul class="list-unstyled small text-muted text-start d-flex flex-column gap-2 mb-3">
+  <li>- Stand with your feet shoulder-width apart and hold the barbell with an overhand grip slightly wider than shoulder-width.</li>
+  <li>- Hinge forward at the hips with a slight bend in your knees then keep your back flat and core engaged.</li>
+  <li>- Exhale as you pull the barbell toward your lower chest or upper abdomen and squeezing your shoulder blades together.</li>
+  <li>- Lower the barbell slowly back down to the starting position with control.</li>
+</ul>
     <img src="../static/images/barbellrow1.jpg" th:src="@{/images/barbellrow1.jpg}" alt="Exercise Image" width="150" class="img-fluid rounded me-1">
     <img src="../static/images/barbellrow2.jpg" th:src="@{/images/barbellrow2.jpg}" alt="Exercise Image" width="150" class="img-fluid rounded">
 </div>
@@ -511,6 +637,12 @@
 <button type="button" class="btn btn-primary w-100" onclick="this.nextElementSibling.classList.toggle('d-none')">View Instructions</button>
 
 <div class="d-none mt-2 p-2 border rounded bg-light text-center">
+<ul class="list-unstyled small text-muted text-start d-flex flex-column gap-2 mb-3">
+  <li>- Stand with your feet slightly wider than shoulder-width apart and toes pointed slightly outward and chest up.</li>
+  <li>- Engage your core and keep your back neutral throughout the movement.</li>
+  <li>- Inhale as you push your hips back and bend your knees to lower down until your thighs are parallel to the floor.</li>
+  <li>- Exhale as you drive through your heels to stand back up to the starting position with control.</li>
+</ul>
     <img src="../static/images/squats1.jpg" th:src="@{/images/squats1.jpg}" alt="Exercise Image" width="150" class="img-fluid rounded me-1">
     <img src="../static/images/squats2.jpg" th:src="@{/images/squats2.jpg}" alt="Exercise Image" width="150" class="img-fluid rounded">
 </div>
@@ -535,6 +667,12 @@
 <button type="button" class="btn btn-primary w-100" onclick="this.nextElementSibling.classList.toggle('d-none')">View Instructions</button>
 
 <div class="d-none mt-2 p-2 border rounded bg-light text-center">
+<ul class="list-unstyled small text-muted text-start d-flex flex-column gap-2 mb-3">
+  <li>- Sit with your back and head flat against the pad and place your feet shoulder-width apart on the footplate.</li>
+  <li>- Release the safety handles then engage your core and hold the side grips for stability.</li>
+  <li>- Inhale as you slowly bend your knees to lower the platform toward your chest with control.</li>
+  <li>- Exhale as you push through your heels to extend your legs back up without locking your knees.</li>
+</ul>
     <img src="../static/images/legpress.jpg" th:src="@{/images/legpress.jpg}" alt="Exercise Image" width="250" class="img-fluid rounded">
 </div>
     </div>
@@ -559,6 +697,12 @@
 <button type="button" class="btn btn-primary w-100" onclick="this.nextElementSibling.classList.toggle('d-none')">View Instructions</button>
 
 <div class="d-none mt-2 p-2 border rounded bg-light text-center">
+<ul class="list-unstyled small text-muted text-start d-flex flex-column gap-2 mb-3">
+  <li>- Stand upright with your feet hip-width apart, core engaged, and hands at your sides or on your hips.</li>
+  <li>- Step forward with one leg while keeping your torso straight and chest up.</li>
+  <li>- Inhale as you lower your hips until your back knee is just above the floor and keeping your front knee aligned over your ankle.</li>
+  <li>- Exhale as you push through your front heel to return to the starting position then switch legs.</li>
+</ul>
     <img src="../static/images/lunges1.jpg" th:src="@{/images/lunges1.jpg}" alt="Exercise Image" width="115" class="img-fluid rounded me-1">
     <img src="../static/images/lunges2.jpg" th:src="@{/images/lunges2.jpg}" alt="Exercise Image" width="115" class="img-fluid rounded">
 </div>
@@ -575,4 +719,3 @@
     <script src="../static/js/workouts.js" th:src="@{/js/workouts.js}"></script>
 </body>
 </html>
-
