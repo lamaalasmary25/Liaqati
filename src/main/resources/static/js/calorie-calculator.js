@@ -10,9 +10,16 @@ document.getElementById("calorieForm").addEventListener("submit", async function
 
     const result = document.getElementById("calorieResult");
 
-    if (!age || !gender || !weight || !height || !activityLevel ||
-        age <= 0 || weight <= 0 || height <= 0) {
-        result.textContent = "Please enter valid information.";
+    const validActivities = [1.2, 1.375, 1.55, 1.725];
+
+    if (
+        !Number.isFinite(age) || age < 18 ||
+        !gender ||
+        !Number.isFinite(weight) || weight <= 0 ||
+        !Number.isFinite(height) || height <= 0 ||
+        !validActivities.includes(activityLevel)
+    ) {
+        result.textContent = "Please enter valid information. Age must be 18 or older.";
         return;
     }
 
