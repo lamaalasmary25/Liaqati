@@ -15,6 +15,31 @@
     .earned {
       border-color: var(--bs-primary) !important;
     }
+    [data-tip] {
+      position: relative;
+    }
+    [data-tip]::after {
+      content: attr(data-tip);
+      position: absolute;
+      bottom: 115%;
+      left: 50%;
+      transform: translateX(-50%);
+      background-color: #6c757d;
+      color: #ffffff;
+      padding: 6px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      white-space: nowrap;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      z-index: 1000;
+    }
+    [data-tip]:hover::after {
+      opacity: 1;
+      visibility: visible;
+    }
   </style>
 </head>
 <body class="bg-light">
@@ -22,11 +47,13 @@
   <!-- Navbar -->
   <nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
     <div class="container">
-      <a class="navbar-brand fw-bold" th:href="@{/diary}">Liaqaty</a>
+      <a class="navbar-brand" th:href="@{/workouts}" data-tip="Go to main Workouts page">Liaqaty</a>
       <div class="navbar-nav ms-auto">
-        <a class="nav-link" th:href="@{/diary}">Diary</a>
-        <a class="nav-link" th:href="@{/history}">History</a>
-        <a class="nav-link active" th:href="@{/progress}">Progress</a>
+        <a class="nav-link" th:href="@{/warmups}" data-tip="View pre-workout warm-up exercises">Warm-ups</a>
+        <a class="nav-link" th:href="@{/workouts}" data-tip="Browse available workout routines">Workouts</a>
+        <a class="nav-link" th:href="@{/diary}" data-tip="Log a completed workout session">Diary</a>
+        <a class="nav-link active" th:href="@{/progress}" data-tip="Check your points, streak, and badges">Progress</a>
+        <a class="nav-link" th:href="@{/history}" data-tip="Review all past workout logs">History</a>
       </div>
     </div>
   </nav>
@@ -40,7 +67,7 @@
     <!-- STATISTICS -->
     <div class="row row-cols-2 row-cols-md-4 g-4 mb-4">
       <div class="col">
-        <div class="card h-100 shadow-sm border-primary border-opacity-50">
+        <div class="card h-100 shadow-sm border-primary border-opacity-50" data-tip="Total points earned from completing badges">
           <div class="card-body">
             <div class="d-flex justify-content-between align-items-center mb-2">
               <h6 class="text-muted mb-0">Total Points</h6>
@@ -52,7 +79,7 @@
       </div>
 
       <div class="col">
-        <div class="card h-100 shadow-sm border-primary border-opacity-50">
+        <div class="card h-100 shadow-sm border-primary border-opacity-50" data-tip="Total count of achievement badges unlocked">
           <div class="card-body">
             <div class="d-flex justify-content-between align-items-center mb-2">
               <h6 class="text-muted mb-0">Badges Earned</h6>
@@ -64,7 +91,7 @@
       </div>
 
       <div class="col">
-        <div class="card h-100 shadow-sm border-primary border-opacity-50">
+        <div class="card h-100 shadow-sm border-primary border-opacity-50" data-tip="Consecutive days you have logged a workout">
           <div class="card-body">
             <div class="d-flex justify-content-between align-items-center mb-2">
               <h6 class="text-muted mb-0">Current Streak</h6>
@@ -76,7 +103,7 @@
       </div>
 
       <div class="col">
-        <div class="card h-100 shadow-sm border-primary border-opacity-50">
+        <div class="card h-100 shadow-sm border-primary border-opacity-50" data-tip="Cumulative minutes across all logged workouts">
           <div class="card-body">
             <div class="d-flex justify-content-between align-items-center mb-2">
               <h6 class="text-muted mb-0">Workout Minutes</h6>
@@ -89,21 +116,21 @@
     </div>
 
     <!-- NEXT MILESTONE -->
-    <div class="card shadow-sm border-primary border-opacity-50 mb-5">
+    <div class="card shadow-sm border-primary border-opacity-50 mb-5" data-tip="Every 40 workout minutes unlocks a milestone">
       <div class="card-body p-4">
         <h5 class="card-title text-primary">Next Milestone</h5>
         <p class="text-muted">You're getting closer to your next achievement!</p>
 
         <div class="d-flex justify-content-between mb-2">
-          <span>
+          <span data-tip="Minutes completed toward the current 40-minute goal">
             <strong th:text="${totalMinutes % 40}">15</strong> / 40 minutes
           </span>
-          <span class="badge bg-secondary" th:text="${remainingMinutes} + ' minutes remaining'">
+          <span class="badge bg-secondary" th:text="${remainingMinutes} + ' minutes remaining'" data-tip="Minutes needed to complete this milestone">
             25 minutes remaining
           </span>
         </div>
 
-        <div class="progress" style="height: 12px;">
+        <div class="progress" style="height: 12px;" data-tip="Visual progress toward your next 40-minute milestone">
           <div class="progress-bar bg-primary"
                role="progressbar"
                th:style="'width: ' + ${milestoneProgress} + '%'"
@@ -120,16 +147,17 @@
     <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-4 mb-5">
       <div class="col" th:each="badge : ${badges}">
         <div class="card h-100 shadow-sm border-primary border-opacity-50"
-             th:classappend="${badge.timesEarned() > 0} ? ' earned' : ' locked'">
+             th:classappend="${badge.timesEarned() > 0} ? ' earned' : ' locked'"
+             th:attr="data-tip=${badge.timesEarned() > 0} ? 'Unlocked achievement badge' : 'Complete the requirement to unlock this badge'">
           <div class="card-body">
             <div class="badge-icon mb-2" th:text="${badge.icon()}">🏅</div>
             <h5 class="card-title text-primary" th:text="${badge.name()}">Badge Name</h5>
             <p class="card-text text-muted" th:text="${badge.description()}">Badge description</p>
-            <p class="mb-2"><strong>Points:</strong> 20</p>
-            <span th:if="${badge.timesEarned() > 0}" class="badge bg-primary">
+            <p class="mb-2" data-tip="Points awarded each time this badge is earned"><strong>Points:</strong> 20</p>
+            <span th:if="${badge.timesEarned() > 0}" class="badge bg-primary" data-tip="Number of times you have unlocked this badge">
               Earned <span th:text="${badge.timesEarned()}">1</span> time(s)
             </span>
-            <span th:if="${badge.timesEarned() == 0}" class="badge bg-secondary">
+            <span th:if="${badge.timesEarned() == 0}" class="badge bg-secondary" data-tip="Keep working out to earn this badge">
               Not earned yet
             </span>
           </div>
@@ -145,20 +173,20 @@
           <table class="table table-hover align-middle mb-0">
             <thead class="table-light">
               <tr>
-                <th>Date</th>
-                <th>Workout</th>
-                <th>Duration</th>
+                <th data-tip="Date the recent workout was logged">Date</th>
+                <th data-tip="Name of the workout routine">Workout</th>
+                <th data-tip="Duration of the session">Duration</th>
               </tr>
             </thead>
             <tbody>
-              <tr th:each="log : ${logs}">
+              <tr th:each="log : ${logs}" data-tip="Recent workout session">
                 <td th:text="${log.date()}">Date</td>
                 <td class="fw-semibold text-primary" th:text="${log.workoutName()}">Workout Name</td>
                 <td>
-                  <span class="badge bg-secondary" th:text="${log.minutes()} + ' min'">20 min</span>
+                  <span class="badge bg-secondary" th:text="${log.minutes()} + ' min'" data-tip="Session duration">20 min</span>
                 </td>
               </tr>
-              <tr th:if="${#lists.isEmpty(logs)}">
+              <tr th:if="${#lists.isEmpty(logs)}" data-tip="Visit the Diary page to log your first workout">
                 <td colspan="3" class="text-center text-muted py-4">No recent workouts yet.</td>
               </tr>
             </tbody>
