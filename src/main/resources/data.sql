@@ -1,310 +1,85 @@
+-- Liaqaty shared starter data
+-- Safe to run on every application startup: duplicate primary keys are ignored.
+-- User accounts, workout logs, user achievements and award history are intentionally excluded.
 
--- =====================================
--- 1. إضافة الصلاحيات
--- =====================================
+-- Roles required by SecurityConfig and UserService.
+INSERT INTO roles (name)
+SELECT 'ROLE_USER'
+WHERE NOT EXISTS (SELECT 1 FROM roles WHERE name = 'ROLE_USER');
 
 INSERT INTO roles (name)
-SELECT 'USER'
-WHERE NOT EXISTS (
-    SELECT 1 FROM roles WHERE name = 'USER'
-);
+SELECT 'ROLE_ADMIN'
+WHERE NOT EXISTS (SELECT 1 FROM roles WHERE name = 'ROLE_ADMIN');
 
-INSERT INTO roles (name)
-SELECT 'ADMIN'
-WHERE NOT EXISTS (
-    SELECT 1 FROM roles WHERE name = 'ADMIN'
-);
+-- Achievement catalog (copied from the current database export).
+INSERT INTO achievements (achievement_id, achievement_code, achievement_name, description, icon, points)
+VALUES
+(1,'JOIN','Join Badge','Welcome to Liaqaty!','join.png',20),
+(2,'BEGINNER','New Beginner','Complete every 3 consecutive workout days.','beginner.png',20),
+(3,'GOING_STRONG','Going Strong','Complete every 10 consecutive workout days.','strong.png',20),
+(4,'HAPPY_PROGRESS','Happy Progress','Reach your first 40 workout minutes.','progress.png',20),
+(5,'MILESTONE','Milestone','Earn a badge for every additional 40 workout minutes.','milestone.png',20)
+ON DUPLICATE KEY UPDATE achievement_id = achievement_id;
 
-
--- =====================================
--- 2. إضافة الإنجازات
--- =====================================
-
-INSERT INTO achievements
-(achievement_code, achievement_name, description, icon, points)
-SELECT 'JOIN', 'Join Badge', 'Welcome to Liaqaty!', 'join.png', 20
-WHERE NOT EXISTS (
-    SELECT 1 FROM achievements WHERE achievement_code = 'JOIN'
-);
-
-INSERT INTO achievements
-(achievement_code, achievement_name, description, icon, points)
-SELECT 'BEGINNER', 'New Beginner',
-'Complete every 3 consecutive workout days.', 'beginner.png', 20
-WHERE NOT EXISTS (
-    SELECT 1 FROM achievements WHERE achievement_code = 'BEGINNER'
-);
-
-INSERT INTO achievements
-(achievement_code, achievement_name, description, icon, points)
-SELECT 'GOING_STRONG', 'Going Strong',
-'Complete every 10 consecutive workout days.', 'strong.png', 20
-WHERE NOT EXISTS (
-    SELECT 1 FROM achievements WHERE achievement_code = 'GOING_STRONG'
-);
-
-INSERT INTO achievements
-(achievement_code, achievement_name, description, icon, points)
-SELECT 'HAPPY_PROGRESS', 'Happy Progress',
-'Reach your first 40 workout minutes.', 'progress.png', 20
-WHERE NOT EXISTS (
-    SELECT 1 FROM achievements WHERE achievement_code = 'HAPPY_PROGRESS'
-);
-
-INSERT INTO achievements
-(achievement_code, achievement_name, description, icon, points)
-SELECT 'MILESTONE', 'Milestone',
-'Earn a badge for every additional 40 workout minutes.',
-'milestone.png', 20
-WHERE NOT EXISTS (
-    SELECT 1 FROM achievements WHERE achievement_code = 'MILESTONE'
-);
-
-
--- =====================================
--- 3. إضافة التمارين
--- =====================================
-
+-- Exercise catalog: 18 workouts + 8 warm-ups (copied from current database export).
 INSERT INTO exercises
-(exercise_name, description, equipment_type,
- difficulty_level, instructions, reps, sets, `rest`)
-SELECT
-'Overhead Press',
-'A fundamental exercise for building shoulder strength and size with a strong emphasis on the front muscles.',
-'Dumbbells', 'Intermediate',
-'Stand with your feet shoulder-width apart. Hold dumbbells at shoulder level, press them overhead, then slowly lower them.',
-10, 4, '100–120 Seconds'
-WHERE NOT EXISTS (SELECT 1 FROM exercises WHERE exercise_name = 'Overhead Press');
+(exercise_id, exercise_name, description, equipment_type, difficulty_level, instructions, reps, sets, `rest`, exercise_category)
+VALUES
+(1,'Overhead Press','Builds shoulder strength.','Dumbbells','Intermediate','Press the weights overhead.',12,3,'60 sec','Workout'),
+(2,'Upright Row','Targets the shoulder muscles.','Dumbbells','Intermediate','Pull the weights upward.',12,3,'60 sec','Workout'),
+(3,'Front Raise','Strengthens the front shoulders.','Dumbbells','Beginner','Raise the weights in front.',12,3,'45 sec','Workout'),
+(4,'Barbell Curl','Strengthens the biceps.','Barbell','Beginner','Curl the barbell upward.',12,3,'45 sec','Workout'),
+(5,'Tricep Pushdown','Targets the triceps.','Cable Machine','Beginner','Push the cable downward.',12,3,'45 sec','Workout'),
+(6,'Assisted Triceps Dip','Strengthens the triceps.','Assisted Dip Machine','Intermediate','Lower and raise your body.',10,3,'60 sec','Workout'),
+(7,'Incline Bench Press','Targets the upper chest.','Barbell','Intermediate','Press the bar upward.',10,3,'60 sec','Workout'),
+(8,'Flat Bench Press','Builds chest strength.','Barbell/Dumbbells','Intermediate','Lower and press the weight.',10,3,'60 sec','Workout'),
+(9,'Pec Deck','Targets the chest muscles.','Pec Deck Machine','Beginner','Bring the handles together.',12,3,'45 sec','Workout'),
+(10,'Plank','Strengthens the core.','None','Beginner','Hold a straight body position.',1,3,'30 sec','Workout'),
+(11,'Crunches','Targets the abdominal muscles.','None','Beginner','Lift your shoulders off the floor.',20,3,'30 sec','Workout'),
+(12,'Hanging Leg Raises','Strengthens the lower abs.','Pull-up Bar','Advanced','Raise your legs while hanging.',10,3,'60 sec','Workout'),
+(13,'Lat Pulldown','Strengthens the back.','Cable Machine','Beginner','Pull the bar toward your chest.',12,3,'45 sec','Workout'),
+(14,'Pull-Up','Builds upper body strength.','Pull-up Bar','Advanced','Pull your body upward.',8,3,'60 sec','Workout'),
+(15,'Barbell Row','Targets the back muscles.','Barbell','Intermediate','Pull the bar toward your torso.',10,3,'60 sec','Workout'),
+(16,'Squats','Strengthens the lower body.','Barbell/Dumbbells','Intermediate','Bend your knees and lower your hips.',12,3,'60 sec','Workout'),
+(17,'Leg Press','Targets the leg muscles.','Leg Press Machine','Beginner','Push the platform away.',12,3,'60 sec','Workout'),
+(18,'Lunges','Strengthens the legs.','None','Beginner','Step forward and bend both knees.',10,3,'45 sec','Workout'),
+(19,'March','A light warm-up movement.','None','Beginner','March in place.',30,1,'None','Warm-up'),
+(20,'Stretch Jacks','Warms up the whole body.','None','Beginner','Move your arms and legs outward and inward.',30,1,'None','Warm-up'),
+(21,'Marching Step','Increases body movement.','None','Beginner','Step in place while moving your arms.',30,1,'None','Warm-up'),
+(22,'Standing Toe Touches','Warms up the legs and back.','None','Beginner','Reach toward your toes while standing.',30,1,'None','Warm-up'),
+(23,'Arm Circles','Warms up the shoulder joints.','None','Beginner','Rotate your arms in circles.',30,1,'None','Warm-up'),
+(24,'Lunges','Warms up the leg muscles.','None','Beginner','Perform controlled alternating lunges.',30,1,'None','Warm-up'),
+(25,'Lateral Lunges','Warms up the inner thighs.','None','Beginner','Step sideways and bend one knee.',30,1,'None','Warm-up'),
+(26,'Cross Jacks','Increases heart rate.','None','Beginner','Jump while crossing your arms and legs.',30,1,'None','Warm-up')
+ON DUPLICATE KEY UPDATE exercise_id = exercise_id;
 
-INSERT INTO exercises
-(exercise_name, description, equipment_type, difficulty_level, instructions, reps, sets, `rest`)
-SELECT
-'Upright Row',
-'An exercise for targeting the lateral muscles and trapezius, helping to broaden the shoulders and strengthen the upper back.',
-'Dumbbells', 'Intermediate',
-'Hold dumbbells in front of your thighs. Pull them upward toward your chest with your elbows pointing outward, then lower slowly.',
-10, 3, '60–90 Seconds'
-WHERE NOT EXISTS (SELECT 1 FROM exercises WHERE exercise_name = 'Upright Row');
-
-INSERT INTO exercises
-(exercise_name, description, equipment_type, difficulty_level, instructions, reps, sets, `rest`)
-SELECT
-'Front Raise',
-'An exercise that directly focuses on strengthening and defining the front shoulder muscle.',
-'Dumbbells', 'Beginner',
-'Hold dumbbells at your sides. Raise your arms straight in front of you to shoulder height, then lower slowly.',
-12, 3, '60–90 Seconds'
-WHERE NOT EXISTS (SELECT 1 FROM exercises WHERE exercise_name = 'Front Raise');
-
-INSERT INTO exercises
-(exercise_name, description, equipment_type, difficulty_level, instructions, reps, sets, `rest`)
-SELECT
-'Barbell Curl',
-'A fundamental exercise for building biceps size and strength, helping to increase arm muscle mass.',
-'Barbell', 'Beginner',
-'Hold a barbell with your palms facing forward. Curl it toward your shoulders, then lower it slowly.',
-10, 3, '60 Seconds'
-WHERE NOT EXISTS (SELECT 1 FROM exercises WHERE exercise_name = 'Barbell Curl');
-
-INSERT INTO exercises
-(exercise_name, description, equipment_type, difficulty_level, instructions, reps, sets, `rest`)
-SELECT
-'Tricep Pushdown',
-'An exercise targeting the triceps, helping to define and strengthen the back of the arm.',
-'Cable Machine', 'Beginner',
-'Stand facing the cable machine. Push the handle down until your arms are straight, then slowly return.',
-10, 3, '60–100 Seconds'
-WHERE NOT EXISTS (SELECT 1 FROM exercises WHERE exercise_name = 'Tricep Pushdown');
-
-INSERT INTO exercises
-(exercise_name, description, equipment_type, difficulty_level, instructions, reps, sets, `rest`)
-SELECT
-'Assisted Triceps Dip',
-'A machine-assisted exercise to safely build triceps strength and size.',
-'Assisted Dip Machine', 'Intermediate',
-'Use the assisted dip machine. Lower your body by bending your elbows, then push yourself back up.',
-10, 3, '60–100 Seconds'
-WHERE NOT EXISTS (SELECT 1 FROM exercises WHERE exercise_name = 'Assisted Triceps Dip');
-
-INSERT INTO exercises
-(exercise_name, description, equipment_type, difficulty_level, instructions, reps, sets, `rest`)
-SELECT
-'Incline Bench Press',
-'An exercise targeting the upper chest to build mass and strength.',
-'Incline Bench or Barbell', 'Intermediate',
-'Lie on an incline bench. Lower the barbell toward your upper chest, then press it upward.',
-12, 3, '80–120 Seconds'
-WHERE NOT EXISTS (SELECT 1 FROM exercises WHERE exercise_name = 'Incline Bench Press');
-
-INSERT INTO exercises
-(exercise_name, description, equipment_type, difficulty_level, instructions, reps, sets, `rest`)
-SELECT
-'Flat Bench Press',
-'A fundamental exercise for building middle chest strength and size.',
-'Flat Bench or Barbell', 'Beginner',
-'Lie on a flat bench. Lower the barbell toward your chest, then press it upward until your arms are extended.',
-12, 3, '80–120 Seconds'
-WHERE NOT EXISTS (SELECT 1 FROM exercises WHERE exercise_name = 'Flat Bench Press');
-
-INSERT INTO exercises
-(exercise_name, description, equipment_type, difficulty_level, instructions, reps, sets, `rest`)
-SELECT
-'Pec Deck',
-'A machine-based exercise to build the inner chest muscle.',
-'Pec Deck Machine', 'Beginner',
-'Sit on the pec deck machine. Bring the handles together in front of your chest, then slowly return.',
-12, 3, '60–90 Seconds'
-WHERE NOT EXISTS (SELECT 1 FROM exercises WHERE exercise_name = 'Pec Deck');
-
-INSERT INTO exercises
-(exercise_name, description, equipment_type, difficulty_level, instructions, reps, sets, `rest`)
-SELECT
-'Plank',
-'A stability exercise to strengthen the core and improve balance. Hold for 60 seconds.',
-'None', 'Beginner',
-'Place your forearms on the floor and keep your body straight. Hold the position for 60 seconds.',
-NULL, 3, '50 Seconds'
-WHERE NOT EXISTS (SELECT 1 FROM exercises WHERE exercise_name = 'Plank');
-
-INSERT INTO exercises
-(exercise_name, description, equipment_type, difficulty_level, instructions, reps, sets, `rest`)
-SELECT
-'Crunches',
-'An exercise focusing on strengthening the upper abs.',
-'None', 'Beginner',
-'Lie on your back with your knees bent. Lift your shoulders toward your knees, then slowly lower them.',
-20, 2, '60 Seconds'
-WHERE NOT EXISTS (SELECT 1 FROM exercises WHERE exercise_name = 'Crunches');
-
-INSERT INTO exercises
-(exercise_name, description, equipment_type, difficulty_level, instructions, reps, sets, `rest`)
-SELECT
-'Hanging Leg Raises',
-'An exercise targeting the lower abs and increasing core strength.',
-'Pull-up Bar', 'Advanced',
-'Hang from a pull-up bar. Raise your legs toward your chest, then slowly lower them without swinging.',
-15, 2, '30 Seconds'
-WHERE NOT EXISTS (SELECT 1 FROM exercises WHERE exercise_name = 'Hanging Leg Raises');
-
-INSERT INTO exercises
-(exercise_name, description, equipment_type, difficulty_level, instructions, reps, sets, `rest`)
-SELECT
-'Lat Pulldown',
-'An exercise to widen the lats and build upper back strength.',
-'Cable Machine', 'Beginner',
-'Sit at the cable machine and pull the bar down toward your upper chest. Slowly return it upward.',
-10, 3, '60 Seconds'
-WHERE NOT EXISTS (SELECT 1 FROM exercises WHERE exercise_name = 'Lat Pulldown');
-
-INSERT INTO exercises
-(exercise_name, description, equipment_type, difficulty_level, instructions, reps, sets, `rest`)
-SELECT
-'Pull-Up',
-'A fundamental exercise to build strength and width in the upper back muscles.',
-'Pull-up Bar', 'Advanced',
-'Hang from a pull-up bar with your hands shoulder-width apart. Pull your body upward until your chin reaches the bar, then lower slowly.',
-5, 3, '60 Seconds'
-WHERE NOT EXISTS (SELECT 1 FROM exercises WHERE exercise_name = 'Pull-Up');
-
-INSERT INTO exercises
-(exercise_name, description, equipment_type, difficulty_level, instructions, reps, sets, `rest`)
-SELECT
-'Barbell Row',
-'An exercise to increase mid-back thickness and build muscle mass.',
-'Barbell', 'Intermediate',
-'Bend forward slightly while holding a barbell. Pull it toward your waist, then lower it slowly.',
-10, 2, '80–100 Seconds'
-WHERE NOT EXISTS (SELECT 1 FROM exercises WHERE exercise_name = 'Barbell Row');
-
-INSERT INTO exercises
-(exercise_name, description, equipment_type, difficulty_level, instructions, reps, sets, `rest`)
-SELECT
-'Squats',
-'A fundamental exercise for building lower body strength and size.',
-'Barbell - Dumbbells', 'Beginner',
-'Stand with your feet shoulder-width apart. Bend your knees and hips to lower your body, then push back up.',
-10, 3, '80–100 Seconds'
-WHERE NOT EXISTS (SELECT 1 FROM exercises WHERE exercise_name = 'Squats');
-
-INSERT INTO exercises
-(exercise_name, description, equipment_type, difficulty_level, instructions, reps, sets, `rest`)
-SELECT
-'Leg Press',
-'A machine-based exercise to build leg muscle strength.',
-'Leg Press Machine', 'Beginner',
-'Sit on the leg press machine. Push the platform away by extending your legs, then slowly bend your knees.',
-12, 3, '100 Seconds'
-WHERE NOT EXISTS (SELECT 1 FROM exercises WHERE exercise_name = 'Leg Press');
-
-INSERT INTO exercises
-(exercise_name, description, equipment_type, difficulty_level, instructions, reps, sets, `rest`)
-SELECT
-'Lunges',
-'An exercise that enhances balance and targets the glutes and thighs.',
-'Dumbbells - Bodyweight', 'Beginner',
-'Stand upright and step forward with one leg. Bend both knees, then push back to the starting position. Repeat with the other leg.',
-10, 1, '60 Seconds'
-WHERE NOT EXISTS (SELECT 1 FROM exercises WHERE exercise_name = 'Lunges');
-
-
--- =====================================
--- 4. إضافة الخطط الرياضية
--- =====================================
-
-INSERT INTO workouts (workout_name, workout_type, duration, difficulty_level)
-SELECT 'Beginner Full Body', 'Full Body', 20, 'Beginner'
-WHERE NOT EXISTS (SELECT 1 FROM workouts WHERE workout_name = 'Beginner Full Body');
-
-INSERT INTO workouts (workout_name, workout_type, duration, difficulty_level)
-SELECT 'Home Cardio', 'Cardio', 15, 'Beginner'
-WHERE NOT EXISTS (SELECT 1 FROM workouts WHERE workout_name = 'Home Cardio');
-
-INSERT INTO workouts (workout_name, workout_type, duration, difficulty_level)
-SELECT 'Upper Body Workout', 'Strength', 25, 'Intermediate'
-WHERE NOT EXISTS (SELECT 1 FROM workouts WHERE workout_name = 'Upper Body Workout');
-
-
--- =====================================
--- 5. ربط التمارين بالخطط
--- =====================================
-
--- Beginner Full Body
-INSERT INTO workout_exercises (workout_id, exercise_id)
-SELECT w.workout_id, e.exercise_id
-FROM workouts w
-JOIN exercises e ON e.exercise_name IN ('Squats', 'Plank', 'Lunges', 'Crunches')
-WHERE w.workout_name = 'Beginner Full Body'
-AND NOT EXISTS (
-    SELECT 1 FROM workout_exercises we
-    WHERE we.workout_id = w.workout_id
-    AND we.exercise_id = e.exercise_id
-);
-
--- Home Cardio
-INSERT INTO workout_exercises (workout_id, exercise_id)
-SELECT w.workout_id, e.exercise_id
-FROM workouts w
-JOIN exercises e ON e.exercise_name IN ('Squats', 'Lunges')
-WHERE w.workout_name = 'Home Cardio'
-AND NOT EXISTS (
-    SELECT 1 FROM workout_exercises we
-    WHERE we.workout_id = w.workout_id
-    AND we.exercise_id = e.exercise_id
-);
-
--- Upper Body Workout
-INSERT INTO workout_exercises (workout_id, exercise_id)
-SELECT w.workout_id, e.exercise_id
-FROM workouts w
-JOIN exercises e ON e.exercise_name IN (
-    'Overhead Press', 'Upright Row', 'Front Raise',
-    'Barbell Curl', 'Tricep Pushdown',
-    'Incline Bench Press', 'Flat Bench Press',
-    'Lat Pulldown', 'Barbell Row'
-)
-WHERE w.workout_name = 'Upper Body Workout'
-AND NOT EXISTS (
-    SELECT 1 FROM workout_exercises we
-    WHERE we.workout_id = w.workout_id
-    AND we.exercise_id = e.exercise_id
-);
+-- Workout catalog (copied from current database export).
+INSERT INTO workouts (workout_id, workout_name, workout_type, duration, difficulty_level)
+VALUES
+(1,'Overhead Press','Workout',5,'Intermediate'),
+(2,'Upright Row','Workout',5,'Intermediate'),
+(3,'Front Raise','Workout',5,'Beginner'),
+(4,'Barbell Curl','Workout',5,'Beginner'),
+(5,'Tricep Pushdown','Workout',5,'Beginner'),
+(6,'Assisted Triceps Dip','Workout',5,'Intermediate'),
+(7,'Incline Bench Press','Workout',5,'Intermediate'),
+(8,'Flat Bench Press','Workout',5,'Intermediate'),
+(9,'Pec Deck','Workout',5,'Beginner'),
+(10,'Plank','Workout',1,'Beginner'),
+(11,'Crunches','Workout',2,'Beginner'),
+(12,'Hanging Leg Raises','Workout',3,'Advanced'),
+(13,'Lat Pulldown','Workout',5,'Beginner'),
+(14,'Pull-Up','Workout',5,'Advanced'),
+(15,'Barbell Row','Workout',5,'Intermediate'),
+(16,'Squats','Workout',5,'Intermediate'),
+(17,'Leg Press','Workout',5,'Beginner'),
+(18,'Lunges','Workout',5,'Beginner'),
+(19,'March','Warm-up',1,'Beginner'),
+(20,'Stretch Jacks','Warm-up',1,'Beginner'),
+(21,'Marching Step','Warm-up',1,'Beginner'),
+(22,'Standing Toe Touches','Warm-up',1,'Beginner'),
+(23,'Arm Circles','Warm-up',1,'Beginner'),
+(24,'Lunges','Warm-up',1,'Beginner'),
+(25,'Lateral Lunges','Warm-up',1,'Beginner'),
+(26,'Cross Jacks','Warm-up',1,'Beginner')
+ON DUPLICATE KEY UPDATE workout_id = workout_id;
