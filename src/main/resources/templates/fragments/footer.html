@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<footer th:fragment="footer"
+        class="bg-dark text-white mt-5 pt-5 pb-3">
+
+    <div class="container">
+
+        <div class="row g-4">
+
+            <div class="col-md-5">
+                <h3 class="fw-bold text-white mb-3">
+                    Liaqaty
+                </h3>
+
+                <p class="text-white-50">
+                    Your fitness journey starts here.
+                    Stay active, track your progress,
+                    and achieve your fitness goals.
+                </p>
+            </div>
+
+            <div class="col-md-3">
+                <h5 class="fw-bold mb-3">Quick Links</h5>
+
+                <ul class="list-unstyled">
+                    <li class="mb-2">
+                        <a th:href="@{/workouts}"
+                           class="text-white-50 text-decoration-none">
+                            Workouts
+                        </a>
+                    </li>
+
+                    <li class="mb-2">
+                        <a th:href="@{/warmups}"
+                           class="text-white-50 text-decoration-none">
+                            Warm-ups
+                        </a>
+                    </li>
+
+                    <li class="mb-2">
+                        <a th:href="@{/diary}"
+                           class="text-white-50 text-decoration-none">
+                            Workout Diary
+                        </a>
+                    </li>
+
+                    <li class="mb-2">
+                        <a th:href="@{/progress}"
+                           class="text-white-50 text-decoration-none">
+                            My Progress
+                        </a>
+                    </li>
+
+                    <li class="mb-2">
+                        <a th:href="@{/history}"
+                           class="text-white-50 text-decoration-none">
+                            Workout History
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="col-md-4">
+                <h5 class="fw-bold mb-3">Fitness Tools</h5>
+
+                <ul class="list-unstyled">
+                    <li class="mb-2">
+                        <a th:href="@{/calorie-calculator}"
+                           class="text-white-50 text-decoration-none">
+                            Calorie Calculator
+                        </a>
+                    </li>
+
+                    <li class="mb-2">
+                        <a th:href="@{/water-reminder}"
+                           class="text-white-50 text-decoration-none">
+                            Water Reminder
+                        </a>
+                    </li>
+
+                    <li class="mb-2">
+                        <a th:href="@{/rest-timer}"
+                           class="text-white-50 text-decoration-none">
+                            Rest Timer
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+        </div>
+
+        <hr class="border-secondary mt-4">
+
+        <div class="text-center">
+            <p class="text-white-50 small mb-0">
+                &copy; 2026 Liaqaty. All Rights Reserved.
+            </p>
+        </div>
+
+    </div>
+
+</footer>
+
+</body>
+</html>
