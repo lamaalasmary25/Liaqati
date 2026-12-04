@@ -3,6 +3,8 @@ package com.liaqaty.liaqaty.service;
 import com.liaqaty.liaqaty.entity.User;
 import com.liaqaty.liaqaty.entity.Role;
 import com.liaqaty.liaqaty.repository.UserRepository;
+import com.liaqaty.liaqaty.repository.RoleRepository;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
@@ -11,22 +13,25 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import java.math.BigDecimal;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 
 @Service
 public class UserService implements UserDetailsService {
 
-    private UserRepository userRepository;
-    private PasswordEncoder passwordEncoder;
+    private final UserRepository userRepository;
+    private final RoleRepository roleRepository;
+    private final PasswordEncoder passwordEncoder;
 
     public UserService(UserRepository userRepository,
+                       RoleRepository roleRepository,
                        PasswordEncoder passwordEncoder) {
         this.userRepository = userRepository;
+        this.roleRepository = roleRepository;
         this.passwordEncoder = passwordEncoder;
     }
 
+    @Transactional
     public void saveUser(User user) {
         List<String> errors = new ArrayList<>();
 
@@ -51,8 +56,10 @@ public class UserService implements UserDetailsService {
         }
 
         user.setPassword(passwordEncoder.encode(user.getPassword()));
-        Role role = new Role("ROLE_USER");
-        user.setRoles(Arrays.asList(role));
+        Role role = roleRepository.findByName("ROLE_USER")
+                .orElseThrow(() -> new IllegalStateException(
+                        "ROLE_USER is missing. Check that data.sql ran successfully."));
+        user.setRoles(Collections.singletonList(role));
         userRepository.save(user);
     }
 
