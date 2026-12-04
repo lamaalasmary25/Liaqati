@@ -1,120 +1,121 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr" xmlns:th="http://www.thymeleaf.org">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Workout Diary - Liaqaty</title>
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-  <style>
-    [data-tip] {
-      position: relative;
-    }
-    [data-tip]::after {
-      content: attr(data-tip);
-      position: absolute;
-      bottom: 115%;
-      left: 50%;
-      transform: translateX(-50%);
-      background-color: #6c757d;
-      color: #ffffff;
-      padding: 6px 10px;
-      border-radius: 6px;
-      font-size: 12px;
-      white-space: nowrap;
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-      transition: opacity 0.2s ease;
-      z-index: 1000;
-    }
-    [data-tip]:hover::after {
-      opacity: 1;
-      visibility: visible;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Workout Diary - Liaqaty</title>
+<link
+	href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+	rel="stylesheet">
+<style>
+[data-tip] {
+	position: relative;
+}
+
+[data-tip]::after {
+	content: attr(data-tip);
+	position: absolute;
+	bottom: 115%;
+	left: 50%;
+	transform: translateX(-50%);
+	background-color: #6c757d;
+	color: #ffffff;
+	padding: 6px 10px;
+	border-radius: 6px;
+	font-size: 12px;
+	white-space: nowrap;
+	opacity: 0;
+	visibility: hidden;
+	pointer-events: none;
+	transition: opacity 0.2s ease;
+	z-index: 1000;
+}
+
+[data-tip]:hover::after {
+	opacity: 1;
+	visibility: visible;
+}
+</style>
 </head>
 <body class="bg-light">
 
-  <!-- Navbar -->
-  <nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
-    <div class="container">
-      <a class="navbar-brand" th:href="@{/workouts}" data-tip="Go to main Workouts page">Liaqaty</a>
-      <div class="navbar-nav ms-auto">
-        <a class="nav-link" th:href="@{/warmups}" data-tip="View pre-workout warm-up exercises">Warm-ups</a>
-        <a class="nav-link" th:href="@{/workouts}" data-tip="Browse available workout routines">Workouts</a>
-        <a class="nav-link active" th:href="@{/diary}" data-tip="Log a completed workout session">Diary</a>
-        <a class="nav-link" th:href="@{/progress}" data-tip="Check your points, streak, and badges">Progress</a>
-        <a class="nav-link" th:href="@{/history}" data-tip="Review all past workout logs">History</a>
-      </div>
-    </div>
-  </nav>
+	<div th:replace="~{fragments/header :: header('diary')}"></div>
 
-  <div class="container mb-5">
-    <div class="text-center mb-5">
-      <h1 class="text-primary fw-bold">Workout Diary</h1>
-      <p class="text-muted">Log your completed workout session to track your minutes, streak, and milestones.</p>
-    </div>
+	<div class="container mb-5">
+		<div class="text-center mb-5">
+			<h1 class="text-primary fw-bold">Workout Diary</h1>
+			<p class="text-muted">Log your completed workout session to track
+				your minutes, streak, and milestones.</p>
+		</div>
 
-    <div class="row justify-content-center">
-      <div class="col-lg-8">
-        <div class="card shadow-sm border-primary border-opacity-50">
-          <div class="card-body p-4">
-            <h5 class="card-title text-primary mb-4">Log a Completed Workout</h5>
+		<div class="row justify-content-center">
+			<div class="col-lg-8">
+				<div class="card shadow-sm border-primary border-opacity-50">
+					<div class="card-body p-4">
+						<h5 class="card-title text-primary mb-4">Log a Completed
+							Workout</h5>
 
-            <form id="diary-form" method="post" th:action="@{/api/diary}">
-              <input type="hidden" th:if="${_csrf != null}" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+						<form id="diary-form" method="post" th:action="@{/api/diary}">
+							<input type="hidden" th:if="${_csrf != null}"
+								th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
 
-              <div class="mb-3" data-tip="Select the workout routine you completed">
-                <label for="workoutId" class="form-label fw-semibold">Workout</label>
-                <select id="workoutId" name="workoutId" class="form-select" required>
-                  <option value="">Choose a workout...</option>
-                  <option th:each="w : ${workouts}"
-                          th:value="${w.workoutId}"
-                          th:text="${w.workoutName}">
-                  </option>
-                </select>
-              </div>
+							<div class="mb-3"
+								data-tip="Select the workout routine you completed">
+								<label for="workoutId" class="form-label fw-semibold">Workout</label>
+								<select id="workoutId" name="workoutId" class="form-select"
+									required>
+									<option value="">Choose a workout...</option>
+									<option th:each="w : ${workouts}" th:value="${w.workoutId}"
+										th:text="${w.workoutName}"></option>
+								</select>
+							</div>
 
-              <div class="row g-3 mb-3">
-                <div class="col-md-6" data-tip="Select the date you finished this workout">
-                  <label for="date" class="form-label fw-semibold">Date</label>
-                  <input type="date" id="date" name="date"
-                         th:value="${today}" class="form-control" required>
-                </div>
+							<div class="row g-3 mb-3">
+								<div class="col-md-6"
+									data-tip="Select the date you finished this workout">
+									<label for="date" class="form-label fw-semibold">Date</label> <input
+										type="date" id="date" name="date" th:value="${today}"
+										class="form-control" required>
+								</div>
 
-                <div class="col-md-6" data-tip="Select the time you completed the session">
-                  <label for="time" class="form-label fw-semibold">Time</label>
-                  <input type="time" id="time" name="time"
-                         th:value="${currentTime}" class="form-control" required>
-                </div>
-              </div>
+								<div class="col-md-6"
+									data-tip="Select the time you completed the session">
+									<label for="time" class="form-label fw-semibold">Time</label> <input
+										type="time" id="time" name="time" th:value="${currentTime}"
+										class="form-control" required>
+								</div>
+							</div>
 
-              <div class="mb-4" data-tip="Choose how many minutes your workout lasted">
-                <label for="durationMinutes" class="form-label fw-semibold">Duration (minutes)</label>
-                <select id="durationMinutes" name="durationMinutes" class="form-select" required>
-                  <option value="">How long?</option>
-                  <option th:each="m : ${#numbers.sequence(5, 120, 5)}"
-                          th:value="${m}"
-                          th:text="${m} + ' min'">
-                  </option>
-                </select>
-              </div>
+							<div class="mb-4"
+								data-tip="Choose how many minutes your workout lasted">
+								<label for="durationMinutes" class="form-label fw-semibold">Duration
+									(minutes)</label> <select id="durationMinutes" name="durationMinutes"
+									class="form-select" required>
+									<option value="">How long?</option>
+									<option th:each="m : ${#numbers.sequence(5, 120, 5)}"
+										th:value="${m}" th:text="${m} + ' min'"></option>
+								</select>
+							</div>
 
-              <div class="d-grid d-sm-flex gap-2 justify-content-sm-end">
-                <a th:href="@{/history}" class="btn btn-outline-secondary" data-tip="Go to your full workout history">View History</a>
-                <button type="submit" class="btn btn-primary px-4 shadow-sm" data-tip="Save this workout to your log and update progress">
-                  Mark as Completed
-                </button>
-              </div>
-            </form>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
+							<div class="d-grid d-sm-flex gap-2 justify-content-sm-end">
+								<a th:href="@{/history}" class="btn btn-outline-secondary"
+									data-tip="Go to your full workout history">View History</a>
+								<button type="submit" class="btn btn-primary px-4 shadow-sm"
+									data-tip="Save this workout to your log and update progress">
+									Mark as Completed</button>
+							</div>
+						</form>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
 
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-  <script>
+	<div th:replace="~{fragments/footer :: footer}"></div>
+
+	<script
+		src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+	<script>
     document.addEventListener("DOMContentLoaded", function () {
       const params = new URLSearchParams(window.location.search);
       const workoutName = params.get("workout");
