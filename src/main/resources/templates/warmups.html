@@ -1,10 +1,9 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
+<html lang="en" dir="ltr" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Warm-ups - Liaqaty</title>
-    <!-- Bootstrap CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <style>
   [data-tip] {
@@ -37,19 +36,7 @@
 </head>
 <body class="bg-light">
 
-    <!-- Navbar -->
-    <nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
-  <div class="container">
-    <a class="navbar-brand" href="/workouts">Liaqaty</a>
-    <div class="navbar-nav ms-auto">
-    <a class="nav-link" href="/warmups">Warm-ups</a>
-      <a class="nav-link" href="/workouts">Workouts</a>
-      <a class="nav-link" href="/diary">Diary</a>
-      <a class="nav-link" href="/progress">Progress</a>
-      <a class="nav-link" href="/history">History</a>
-    </div>
-  </div>
-</nav>
+<div th:replace="~{fragments/header :: header('warmups')}"></div>
 
     <div class="container mb-5">
     <div class="text-center mb-5">
@@ -57,10 +44,8 @@
             <p class="text-muted">Perform warm-up exercises in order before playing sports to avoid injuries!<br> <strong>Duration: 30 seconds per exercise | Rest: None</strong></p>
     </div>
 
-    <!-- Exercises Grid -->
     <div class="row row-cols-1 row-cols-md-2 g-4">
 
-    <!-- Exercise 1 -->
     <div class="col">
     <div class="card h-100 shadow-sm border-primary border-opacity-50">
     <div class="card-body">
@@ -75,7 +60,6 @@
      </div>
      </div>
 
-    <!-- Exercise 2 -->
     <div class="col">
     <div class="card h-100 shadow-sm border-primary border-opacity-50">
     <div class="card-body">
@@ -84,13 +68,12 @@
             <span class="badge bg-secondary">30 seconds</span>
             <button type="button" class="btn btn-primary w-100 mt-3" onclick="this.nextElementSibling.classList.toggle('d-none')">View Instructions</button>
             <div class="d-none mt-2 p-2 border rounded bg-light text-center">
-            <img src="../static/images/stretchjacks.jpg" th:src="@{/images/march.jpg}" alt="March" width="250" class="img-fluid rounded">
+            <img src="../static/images/stretchjacks.jpg" th:src="@{/images/stretchjacks.jpg}" alt="Stretch Jacks" width="250" class="img-fluid rounded">
     </div>
     </div>
     </div>
     </div>
 
-    <!-- Exercise 3 -->
     <div class="col">
     <div class="card h-100 shadow-sm border-primary border-opacity-50">
     <div class="card-body">
@@ -99,13 +82,12 @@
             <span class="badge bg-secondary">30 seconds</span>
             <button type="button" class="btn btn-primary w-100 mt-3" onclick="this.nextElementSibling.classList.toggle('d-none')">View Instructions</button>
             <div class="d-none mt-2 p-2 border rounded bg-light text-center">
-            <img src="../static/images/marchingstep.jpg" th:src="@{/images/march.jpg}" alt="March" width="250" class="img-fluid rounded">
+            <img src="../static/images/marchingstep.jpg" th:src="@{/images/marchingstep.jpg}" alt="Marching Step" width="250" class="img-fluid rounded">
     </div>
     </div>
     </div>
     </div>
 
-     <!-- Exercise 4 -->
     <div class="col">
     <div class="card h-100 shadow-sm border-primary border-opacity-50">
     <div class="card-body">
@@ -114,13 +96,12 @@
             <span class="badge bg-secondary">30 seconds</span>
             <button type="button" class="btn btn-primary w-100 mt-3" onclick="this.nextElementSibling.classList.toggle('d-none')">View Instructions</button>
             <div class="d-none mt-2 p-2 border rounded bg-light text-center">
-           <img src="../static/images/standingtoetouches.jpg" th:src="@{/images/march.jpg}" alt="March" width="250" class="img-fluid rounded">
+           <img src="../static/images/standingtoetouches.jpg" th:src="@{/images/standingtoetouches.jpg}" alt="Standing Toe Touches" width="250" class="img-fluid rounded">
     </div>
     </div>
     </div>
     </div>
 
-    <!-- Exercise 5 -->
     <div class="col">
     <div class="card h-100 shadow-sm border-primary border-opacity-50">
     <div class="card-body">
@@ -129,13 +110,12 @@
             <span class="badge bg-secondary">30 seconds</span>
             <button type="button" class="btn btn-primary w-100 mt-3" onclick="this.nextElementSibling.classList.toggle('d-none')">View Instructions</button>
             <div class="d-none mt-2 p-2 border rounded bg-light text-center">
-            <img src="../static/images/armcircles.jpg" th:src="@{/images/march.jpg}" alt="March" width="250" class="img-fluid rounded">
+            <img src="../static/images/armcircles.jpg" th:src="@{/images/armcircles.jpg}" alt="MArm Circles" width="250" class="img-fluid rounded">
     </div>
     </div>
     </div>
     </div>
 
-    <!-- Exercise 6 -->
     <div class="col">
     <div class="card h-100 shadow-sm border-primary border-opacity-50">
     <div class="card-body">
@@ -144,13 +124,12 @@
             <span class="badge bg-secondary">30 seconds</span>
             <button type="button" class="btn btn-primary w-100 mt-3" onclick="this.nextElementSibling.classList.toggle('d-none')">View Instructions</button>
             <div class="d-none mt-2 p-2 border rounded bg-light text-center">
-            <img src="../static/images/lunges.jpg" th:src="@{/images/march.jpg}" alt="March" width="250" class="img-fluid rounded">
+            <img src="../static/images/lunges.jpg" th:src="@{/images/lunges.jpg}" alt="Lunges" width="250" class="img-fluid rounded">
     </div>
     </div>
     </div>
     </div>
 
-    <!-- Exercise 7 -->
     <div class="col">
     <div class="card h-100 shadow-sm border-primary border-opacity-50">
     <div class="card-body">
@@ -159,13 +138,12 @@
             <span class="badge bg-secondary">30 seconds</span>
             <button type="button" class="btn btn-primary w-100 mt-3" onclick="this.nextElementSibling.classList.toggle('d-none')">View Instructions</button>
             <div class="d-none mt-2 p-2 border rounded bg-light text-center">
-            <img src="../static/images/laterallunges.jpg" th:src="@{/images/march.jpg}" alt="March" width="250" class="img-fluid rounded">
+            <img src="../static/images/laterallunges.jpg" th:src="@{/images/laterallunges.jpg}" alt="Lateral Lunges" width="250" class="img-fluid rounded">
     </div>
     </div>
     </div>
     </div>
 
-    <!-- Exercise 8 -->
     <div class="col">
     <div class="card h-100 shadow-sm border-primary border-opacity-50">
     <div class="card-body">
@@ -174,8 +152,8 @@
             <span class="badge bg-secondary">30 seconds</span>
             <button type="button" class="btn btn-primary w-100 mt-3" onclick="this.nextElementSibling.classList.toggle('d-none')">View Instructions</button>
             <div class="d-none mt-2 p-2 border rounded bg-light text-center">
-            <img src="../static/images/crossjacks1.jpg" th:src="@{/images/march.jpg}" alt="March" width="250" class="img-fluid rounded">
-            <img src="../static/images/crossjacks2.jpg" th:src="@{/images/march.jpg}" alt="March" width="250" class="img-fluid rounded">
+            <img src="../static/images/crossjacks1.jpg" th:src="@{/images/crossjacks1.jpg}" alt="Cross Jacks" width="250" class="img-fluid rounded">
+            <img src="../static/images/crossjacks2.jpg" th:src="@{/images/crossjacks2.jpg}" alt="Cross Jacks" width="250" class="img-fluid rounded">
     </div>
     </div>
     </div>
@@ -183,7 +161,6 @@
 
         </div>
 
-    <!-- Navigation Button to Workouts -->
     <div class="text-center mt-5">
             <hr class="mb-4">
             <h4 class="mb-3">Did you finish the warm-up safely?</h4>
@@ -192,7 +169,8 @@
 
         </div>
 
-    <!-- Bootstrap JS -->
+<div th:replace="~{fragments/footer :: footer}"></div>
+
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script>
     document.querySelectorAll('button.btn-primary').forEach(btn => {
