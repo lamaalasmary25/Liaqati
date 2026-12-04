@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<nav th:fragment="header(activePage)"
+     class="navbar navbar-expand-xl navbar-dark bg-dark shadow-sm mb-4">
+
+    <div class="container">
+
+        <a class="navbar-brand fw-bold fs-4"
+           th:href="@{/workouts}">
+            Liaqaty
+        </a>
+
+        <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#liaqatyNavbar"
+                aria-controls="liaqatyNavbar"
+                aria-expanded="false"
+                aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="liaqatyNavbar">
+
+            <div class="navbar-nav ms-auto">
+
+                <a class="nav-link"
+                   th:href="@{/warmups}"
+                   th:classappend="${activePage == 'warmups'} ? ' active'">
+                    Warm-ups
+                </a>
+
+                <a class="nav-link"
+                   th:href="@{/workouts}"
+                   th:classappend="${activePage == 'workouts'} ? ' active'">
+                    Workouts
+                </a>
+
+                <a class="nav-link"
+                   th:href="@{/diary}"
+                   th:classappend="${activePage == 'diary'} ? ' active'">
+                    Diary
+                </a>
+
+                <a class="nav-link"
+                   th:href="@{/progress}"
+                   th:classappend="${activePage == 'progress'} ? ' active'">
+                    Progress
+                </a>
+
+                <a class="nav-link"
+                   th:href="@{/history}"
+                   th:classappend="${activePage == 'history'} ? ' active'">
+                    History
+                </a>
+
+                <a class="nav-link"
+                   th:href="@{/calorie-calculator}"
+                   th:classappend="${activePage == 'calorie-calculator'} ? ' active'">
+                    Calorie Calculator
+                </a>
+
+                <a class="nav-link"
+                   th:href="@{/water-reminder}"
+                   th:classappend="${activePage == 'water-reminder'} ? ' active'">
+                    Water Reminder
+                </a>
+
+                <a class="nav-link"
+                   th:href="@{/rest-timer}"
+                   th:classappend="${activePage == 'rest-timer'} ? ' active'">
+                    Rest Timer
+                </a>
+
+            </div>
+        </div>
+    </div>
+</nav>
+
+</body>
+</html>
