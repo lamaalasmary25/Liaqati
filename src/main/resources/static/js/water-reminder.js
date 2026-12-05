@@ -12,6 +12,16 @@ function updateWaterDisplay() {
         String(seconds).padStart(2, "0");
 }
 
+function showWaterMessage(message) {
+    const messageBox = document.getElementById("waterMessage");
+    messageBox.textContent = message;
+    messageBox.classList.remove("d-none");
+}
+
+function hideWaterMessage() {
+    document.getElementById("waterMessage").classList.add("d-none");
+}
+
 function startWaterTimer() {
     if (waterInterval !== null) return;
 
@@ -23,7 +33,7 @@ function startWaterTimer() {
             clearInterval(waterInterval);
             waterInterval = null;
 
-            alert("Time to drink water!");
+            showWaterMessage("Time to drink water!");
 
             waterSeconds = reminderDuration;
             updateWaterDisplay();
@@ -36,11 +46,13 @@ function startWaterTimer() {
 document.getElementById("waterStart").addEventListener("click", function() {
     if (waterInterval !== null) return;
 
+    hideWaterMessage();
+
     if (waterSeconds <= 0) {
         let minutes = Number(document.getElementById("waterMinutes").value);
 
         if (!Number.isInteger(minutes) || minutes <= 0) {
-            alert("Please enter a valid number of minutes.");
+            showWaterMessage("Please enter a valid number of minutes.");
             return;
         }
 
@@ -65,4 +77,5 @@ document.getElementById("waterReset").addEventListener("click", function() {
 
     document.getElementById("waterMinutes").value = "";
     updateWaterDisplay();
+    hideWaterMessage();
 });
