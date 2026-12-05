@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en" dir="ltr" xmlns:th="http://www.thymeleaf.org">
 <head>
@@ -19,16 +20,29 @@
 
     <div class="card shadow-sm border-primary border-opacity-50">
         <div class="card-body p-4 text-center">
-            <label for="waterMinutes" class="form-label fw-semibold">Reminder Interval (minutes):</label>
+
+            <label for="waterMinutes" class="form-label fw-semibold">
+                Reminder Interval (minutes):
+            </label>
+
             <input type="number" id="waterMinutes" class="form-control mb-4" min="1" required>
 
-            <h2 id="waterDisplay" class="text-primary fw-bold display-3 mb-4">00:00</h2>
+            <!-- Notification Message -->
+            <div id="waterMessage"
+                 class="alert alert-primary text-center d-none"
+                 role="alert">
+            </div>
+
+            <h2 id="waterDisplay" class="text-primary fw-bold display-3 mb-4">
+                00:00
+            </h2>
 
             <div class="d-flex gap-2 justify-content-center">
                 <button id="waterStart" class="btn btn-primary">Start</button>
                 <button id="waterPause" class="btn btn-outline-secondary">Pause</button>
                 <button id="waterReset" class="btn btn-outline-danger">Reset</button>
             </div>
+
         </div>
     </div>
 </div>
