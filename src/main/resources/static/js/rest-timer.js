@@ -11,15 +11,27 @@ function updateRestDisplay() {
         String(seconds).padStart(2, "0");
 }
 
+function showRestMessage(message) {
+    const messageBox = document.getElementById("restMessage");
+    messageBox.textContent = message;
+    messageBox.classList.remove("d-none");
+}
+
+function hideRestMessage() {
+    document.getElementById("restMessage").classList.add("d-none");
+}
+
 document.getElementById("restStart").addEventListener("click", function() {
 
     if (restInterval !== null) return;
+
+    hideRestMessage();
 
     if (restSeconds <= 0) {
         let minutes = Number(document.getElementById("restMinutes").value);
 
         if (!Number.isInteger(minutes) || minutes <= 0) {
-            alert("Please enter a valid number of minutes.");
+            showRestMessage("Please enter a valid number of minutes.");
             return;
         }
 
@@ -34,7 +46,7 @@ document.getElementById("restStart").addEventListener("click", function() {
         } else {
             clearInterval(restInterval);
             restInterval = null;
-            alert("Rest time is over!");
+            showRestMessage("Rest time is over!");
         }
     }, 1000);
 });
@@ -51,4 +63,5 @@ document.getElementById("restReset").addEventListener("click", function() {
 
     document.getElementById("restMinutes").value = "";
     updateRestDisplay();
+    hideRestMessage();
 });
