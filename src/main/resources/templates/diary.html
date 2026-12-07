@@ -35,6 +35,23 @@
 	opacity: 1;
 	visibility: visible;
 }
+
+/* Smooth 30-second countdown bar animation */
+@keyframes shrinkProgress {
+	from { width: 100%; }
+	to { width: 0%; }
+}
+
+.toast-progress {
+	height: 4px;
+	background-color: #198754;
+	width: 100%;
+}
+
+.toast.showing .toast-progress,
+.toast.show .toast-progress {
+	animation: shrinkProgress 30s linear forwards;
+}
 </style>
 </head>
 <body class="bg-light">
@@ -111,6 +128,39 @@
 		</div>
 	</div>
 
+	<!-- Pretty Toast Notification Container -->
+	<div class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index: 1055;">
+		<!-- Success Toast -->
+		<div id="workoutToast" class="toast border-0 shadow-lg overflow-hidden" role="alert" aria-live="assertive" aria-atomic="true">
+			<div class="toast-header bg-success text-white border-0">
+				<span class="me-2 fs-5">🎉</span>
+				<strong class="me-auto">Well done!</strong>
+				<small class="text-white-50">Just now</small>
+				<button type="button" class="btn-close btn-close-white ms-2" data-bs-dismiss="toast" aria-label="Close"></button>
+			</div>
+			<div class="toast-body bg-white text-dark p-3">
+				<p class="mb-1 fw-bold text-primary fs-6" id="toastWorkoutName">Workout</p>
+				<p class="mb-0 text-muted small">
+					Completed in <span id="toastDuration" class="fw-semibold text-dark">0</span> minutes! Keep up the great streak.
+				</p>
+			</div>
+			<!-- 30-second countdown bar -->
+			<div class="toast-progress"></div>
+		</div>
+
+		<!-- Error Toast -->
+		<div id="errorToast" class="toast border-0 shadow-lg" role="alert" aria-live="assertive" aria-atomic="true">
+			<div class="toast-header bg-danger text-white border-0">
+				<span class="me-2">⚠️</span>
+				<strong class="me-auto">Oops!</strong>
+				<button type="button" class="btn-close btn-close-white ms-2" data-bs-dismiss="toast" aria-label="Close"></button>
+			</div>
+			<div class="toast-body bg-white text-dark">
+				Could not save workout log. Please check your login or inputs.
+			</div>
+		</div>
+	</div>
+
 	<div th:replace="~{fragments/footer :: footer}"></div>
 
 	<script
@@ -148,17 +198,32 @@
           return response.json();
         })
         .then(data => {
-          alert(
-            "Well done!\n" +
-            (data.workout ? data.workout.workoutName : "Workout") +
-            "\nin " +
-            data.durationMinutes +
-            " minutes"
-          );
+          // Populate the toast with workout details
+          document.getElementById("toastWorkoutName").textContent =
+            data.workout ? data.workout.workoutName : "Workout";
+          document.getElementById("toastDuration").textContent =
+            data.durationMinutes;
+
+          // Reset progress bar animation in case user submits multiple times
+          const toastEl = document.getElementById("workoutToast");
+          const progressBar = toastEl.querySelector(".toast-progress");
+          progressBar.style.animation = "none";
+          progressBar.offsetHeight; // trigger reflow
+          progressBar.style.animation = null;
+
+          // Show toast for 30 seconds (30000 ms)
+          const toast = new bootstrap.Toast(toastEl, {
+            delay: 30000
+          });
+          toast.show();
         })
         .catch(err => {
           console.error(err);
-          alert("Could not save workout log. Please check your login or inputs.");
+          const errorToastEl = document.getElementById("errorToast");
+          const errorToast = new bootstrap.Toast(errorToastEl, {
+            delay: 10000
+          });
+          errorToast.show();
         });
     });
   </script>
