@@ -104,11 +104,12 @@
 							</div>
 
 							<div class="mb-4"
-								data-tip="Choose how many minutes your workout lasted">
-								<label for="durationMinutes" class="form-label fw-semibold">Duration
-									(minutes)</label> <select id="durationMinutes" name="durationMinutes"
+								data-tip="Choose how long your workout lasted">
+								<label for="durationMinutes" class="form-label fw-semibold">Duration</label>
+								<select id="durationMinutes" name="durationMinutes"
 									class="form-select" required>
 									<option value="">How long?</option>
+									<option value="1">30 sec</option>
 									<option th:each="m : ${#numbers.sequence(5, 120, 5)}"
 										th:value="${m}" th:text="${m} + ' min'"></option>
 								</select>
