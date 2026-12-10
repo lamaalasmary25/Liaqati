@@ -77,6 +77,25 @@ button {
 button:hover {
 	background: #1d609f;
 }
+.btn-secondary {
+	display: block;
+	width: 100%;
+	padding: 13px;
+	margin-top: 12px;
+	background: white;
+	color: #2878c7;
+	border: 1.5px solid #2878c7;
+	border-radius: 9px;
+	font-size: 15px;
+	font-weight: bold;
+	text-align: center;
+	text-decoration: none;
+}
+.btn-secondary:hover {
+	background: #dcebfa;
+	color: #1d609f;
+	border-color: #1d609f;
+}
 .message {
 	padding: 12px;
 	border-radius: 8px;
@@ -87,22 +106,6 @@ button:hover {
 	color: #b42318;
 	background: #fee4e2;
 	border: 1px solid #fecdca;
-}
-.switch-auth {
-	margin-top: 22px;
-	text-align: center;
-	color: #315b80;
-	font-size: 14px;
-}
-.switch-auth a {
-	color: #2878c7;
-	font-weight: bold;
-	text-decoration: none;
-	margin-left: 4px;
-}
-.switch-auth a:hover {
-	color: #1d609f;
-	text-decoration: underline;
 }
 </style>
 </head>
@@ -138,10 +141,7 @@ button:hover {
 				<button type="submit">Sign Up</button>
 			</form>
 
-			<div class="switch-auth">
-				Already have an account?
-				<a th:href="@{/login}">Log In</a>
-			</div>
+			<a th:href="@{/login}" class="btn-secondary">Back to Log In</a>
 		</div>
 	</div>
 </body>
