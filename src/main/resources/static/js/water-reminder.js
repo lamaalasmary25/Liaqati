@@ -2,13 +2,17 @@
 let waterSeconds = 0;
 let waterInterval = null;
 let reminderDuration = 0;
-let waterEndTime = null;
 
-const STORAGE_KEY = "liaqatyWaterTimer";
+const WATER_SECONDS_KEY = "waterSeconds";
+const WATER_DURATION_KEY = "reminderDuration";
+
+// استرجاع الوقت المتبقي عند فتح الصفحة
+waterSeconds = Number(sessionStorage.getItem(WATER_SECONDS_KEY)) || 0;
+reminderDuration = Number(sessionStorage.getItem(WATER_DURATION_KEY)) || 0;
 
 function updateWaterDisplay() {
-    const minutes = Math.floor(waterSeconds / 60);
-    const seconds = waterSeconds % 60;
+    let minutes = Math.floor(waterSeconds / 60);
+    let seconds = waterSeconds % 60;
 
     document.getElementById("waterDisplay").textContent =
         String(minutes).padStart(2, "0") + ":" +
@@ -25,103 +29,44 @@ function hideWaterMessage() {
     document.getElementById("waterMessage").classList.add("d-none");
 }
 
+// حفظ الوقت المتبقي
 function saveWaterTimer() {
-    const timerData = {
-        seconds: waterSeconds,
-        duration: reminderDuration,
-        endTime: waterEndTime,
-        running: waterInterval !== null
-    };
-
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(timerData));
+    sessionStorage.setItem(WATER_SECONDS_KEY, waterSeconds);
+    sessionStorage.setItem(WATER_DURATION_KEY, reminderDuration);
 }
 
-function stopWaterTimer() {
-    clearInterval(waterInterval);
-    waterInterval = null;
-    waterEndTime = null;
-}
-
-function finishWaterTimer() {
-    stopWaterTimer();
-
-    waterSeconds = 0;
-    updateWaterDisplay();
-
-    localStorage.setItem(STORAGE_KEY, JSON.stringify({
-        seconds: 0,
-        duration: reminderDuration,
-        endTime: null,
-        running: false
-    }));
-
-    showWaterMessage("Time to drink water!");
-}
-
+// تشغيل العداد
 function startWaterTimer() {
     if (waterInterval !== null) return;
 
-    waterEndTime = Date.now() + waterSeconds * 1000;
-    saveWaterTimer();
-
     waterInterval = setInterval(function() {
-        waterSeconds = Math.max(
-            0,
-            Math.ceil((waterEndTime - Date.now()) / 1000)
-        );
-
-        updateWaterDisplay();
+        if (waterSeconds > 0) {
+            waterSeconds--;
+            updateWaterDisplay();
+            saveWaterTimer();
+        }
 
         if (waterSeconds <= 0) {
-            finishWaterTimer();
-        } else {
+            clearInterval(waterInterval);
+            waterInterval = null;
+
+            waterSeconds = 0;
+            updateWaterDisplay();
             saveWaterTimer();
+
+            showWaterMessage("Time to drink water!");
         }
     }, 1000);
 }
 
-function restoreWaterTimer() {
-    const savedTimer = localStorage.getItem(STORAGE_KEY);
-
-    if (!savedTimer) {
-        updateWaterDisplay();
-        return;
-    }
-
-    const timerData = JSON.parse(savedTimer);
-
-    reminderDuration = timerData.duration || 0;
-    waterSeconds = timerData.seconds || 0;
-
-    if (timerData.running && timerData.endTime) {
-        waterSeconds = Math.max(
-            0,
-            Math.ceil((timerData.endTime - Date.now()) / 1000)
-        );
-
-        if (waterSeconds <= 0) {
-            finishWaterTimer();
-        } else {
-            hideWaterMessage();
-            updateWaterDisplay();
-            startWaterTimer();
-        }
-    } else {
-        updateWaterDisplay();
-
-        if (waterSeconds <= 0 && reminderDuration > 0) {
-            showWaterMessage("Time to drink water!");
-        }
-    }
-}
-
+// زر Start
 document.getElementById("waterStart").addEventListener("click", function() {
     if (waterInterval !== null) return;
 
     hideWaterMessage();
 
     if (waterSeconds <= 0) {
-        const minutes = Number(
+        let minutes = Number(
             document.getElementById("waterMinutes").value
         );
 
@@ -132,37 +77,52 @@ document.getElementById("waterStart").addEventListener("click", function() {
 
         reminderDuration = minutes * 60;
         waterSeconds = reminderDuration;
+
+        saveWaterTimer();
     }
 
     startWaterTimer();
 });
 
+// زر Pause
 document.getElementById("waterPause").addEventListener("click", function() {
-    if (waterInterval === null) return;
-
-    waterSeconds = Math.max(
-        0,
-        Math.ceil((waterEndTime - Date.now()) / 1000)
-    );
-
-    stopWaterTimer();
-    updateWaterDisplay();
+    clearInterval(waterInterval);
+    waterInterval = null;
 
     saveWaterTimer();
 });
 
+// زر Reset
 document.getElementById("waterReset").addEventListener("click", function() {
-    stopWaterTimer();
+    clearInterval(waterInterval);
+    waterInterval = null;
 
     waterSeconds = 0;
     reminderDuration = 0;
 
     document.getElementById("waterMinutes").value = "";
 
-    localStorage.removeItem(STORAGE_KEY);
+    sessionStorage.removeItem(WATER_SECONDS_KEY);
+    sessionStorage.removeItem(WATER_DURATION_KEY);
 
     updateWaterDisplay();
     hideWaterMessage();
 });
 
-restoreWaterTimer();
+// إيقاف العداد عند مغادرة الصفحة
+window.addEventListener("pagehide", function() {
+    if (waterInterval !== null) {
+        clearInterval(waterInterval);
+        waterInterval = null;
+    }
+
+    saveWaterTimer();
+});
+
+// عرض الوقت المحفوظ دون تشغيل العداد تلقائيًا
+updateWaterDisplay();
+
+if (waterSeconds <= 0 && reminderDuration > 0) {
+    showWaterMessage("Time to drink water!");
+}
+
