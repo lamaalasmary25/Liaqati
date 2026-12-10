@@ -1,3 +1,4 @@
+
 package com.liaqaty.liaqaty.controller;
 
 import java.util.Collections;
@@ -20,17 +21,20 @@ public class HistoryPageController {
     public HistoryPageController(
             WorkoutService workoutService,
             AuthenticatedUserService authenticatedUserService) {
+
         this.workoutService = workoutService;
         this.authenticatedUserService = authenticatedUserService;
     }
 
     @GetMapping("/history")
     public String showHistory(Model model) {
+
         List<WorkoutLog> workoutLogs = Collections.emptyList();
 
         try {
             Integer userId = authenticatedUserService.getCurrentUserId();
             workoutLogs = workoutService.getUserWorkoutHistory(userId);
+
         } catch (IllegalStateException ignored) {
             return "redirect:/login";
         }
@@ -41,3 +45,4 @@ public class HistoryPageController {
         return "history";
     }
 }
+
