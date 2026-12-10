@@ -1,232 +1,424 @@
+
 <!DOCTYPE html>
 <html lang="en" dir="ltr" xmlns:th="http://www.thymeleaf.org">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Workout Diary - Liaqaty</title>
-<link
-	href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
-	rel="stylesheet">
-<style>
-[data-tip] {
-	position: relative;
-}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-[data-tip]::after {
-	content: attr(data-tip);
-	position: absolute;
-	bottom: 115%;
-	left: 50%;
-	transform: translateX(-50%);
-	background-color: #6c757d;
-	color: #ffffff;
-	padding: 6px 10px;
-	border-radius: 6px;
-	font-size: 12px;
-	white-space: nowrap;
-	opacity: 0;
-	visibility: hidden;
-	pointer-events: none;
-	transition: opacity 0.2s ease;
-	z-index: 1000;
-}
+    <title>Workout Diary - Liaqaty</title>
 
-[data-tip]:hover::after {
-	opacity: 1;
-	visibility: visible;
-}
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+          rel="stylesheet">
 
-/* Smooth 30-second countdown bar animation */
-@keyframes shrinkProgress {
-	from { width: 100%; }
-	to { width: 0%; }
-}
+    <style>
+        [data-tip] {
+            position: relative;
+        }
 
-.toast-progress {
-	height: 4px;
-	background-color: #198754;
-	width: 100%;
-}
+        [data-tip]::after {
+            content: attr(data-tip);
+            position: absolute;
+            bottom: 115%;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: #6c757d;
+            color: #ffffff;
+            padding: 6px 10px;
+            border-radius: 6px;
+            font-size: 12px;
+            white-space: nowrap;
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transition: opacity 0.2s ease;
+            z-index: 1000;
+        }
 
-.toast.showing .toast-progress,
-.toast.show .toast-progress {
-	animation: shrinkProgress 30s linear forwards;
-}
-</style>
+        [data-tip]:hover::after {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* Smooth 30-second countdown bar animation */
+        @keyframes shrinkProgress {
+            from {
+                width: 100%;
+            }
+
+            to {
+                width: 0%;
+            }
+        }
+
+        .toast-progress {
+            height: 4px;
+            background-color: #198754;
+            width: 100%;
+        }
+
+        .toast.showing .toast-progress,
+        .toast.show .toast-progress {
+            animation: shrinkProgress 30s linear forwards;
+        }
+    </style>
 </head>
+
 <body class="bg-light">
 
-	<div th:replace="~{fragments/header :: header('diary')}"></div>
+    <div th:replace="~{fragments/header :: header('diary')}"></div>
 
-	<div class="container mb-5">
-		<div class="text-center mb-5">
-			<h1 class="text-primary fw-bold">Workout Diary</h1>
-			<p class="text-muted">Log your completed workout session to track
-				your minutes, streak, and milestones.</p>
-		</div>
+    <div class="container mb-5">
 
-		<div class="row justify-content-center">
-			<div class="col-lg-8">
-				<div class="card shadow-sm border-primary border-opacity-50">
-					<div class="card-body p-4">
-						<h5 class="card-title text-primary mb-4">Log a Completed
-							Workout</h5>
+        <div class="text-center mb-5">
+            <h1 class="text-primary fw-bold">Workout Diary</h1>
 
-						<form id="diary-form" method="post" th:action="@{/api/diary}">
-							<input type="hidden" th:if="${_csrf != null}"
-								th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+            <p class="text-muted">
+                Log your completed workout session to track
+                your minutes, streak, and milestones.
+            </p>
+        </div>
 
-							<div class="mb-3"
-								data-tip="Select the workout routine you completed">
-								<label for="workoutId" class="form-label fw-semibold">Workout</label>
-								<select id="workoutId" name="workoutId" class="form-select"
-									required>
-									<option value="">Choose a workout...</option>
-									<option th:each="w : ${workouts}" th:value="${w.workoutId}"
-										th:text="${w.workoutName}"></option>
-								</select>
-							</div>
+        <div class="row justify-content-center">
 
-							<div class="row g-3 mb-3">
-								<div class="col-md-6"
-									data-tip="Select the date you finished this workout">
-									<label for="date" class="form-label fw-semibold">Date</label> <input
-										type="date" id="date" name="date" th:value="${today}"
-										class="form-control" required>
-								</div>
+            <div class="col-lg-8">
 
-								<div class="col-md-6"
-									data-tip="Select the time you completed the session">
-									<label for="time" class="form-label fw-semibold">Time</label> <input
-										type="time" id="time" name="time" th:value="${currentTime}"
-										class="form-control" required>
-								</div>
-							</div>
+                <div class="card shadow-sm border-primary border-opacity-50">
 
-							<div class="mb-4"
-								data-tip="Choose how long your workout lasted">
-								<label for="durationMinutes" class="form-label fw-semibold">Duration</label>
-								<select id="durationMinutes" name="durationMinutes"
-									class="form-select" required>
-									<option value="">How long?</option>
-									<option value="1">30 sec</option>
-									<option th:each="m : ${#numbers.sequence(5, 120, 5)}"
-										th:value="${m}" th:text="${m} + ' min'"></option>
-								</select>
-							</div>
+                    <div class="card-body p-4">
 
-							<div class="d-grid d-sm-flex gap-2 justify-content-sm-end">
-								<a th:href="@{/history}" class="btn btn-outline-secondary"
-									data-tip="Go to your full workout history">View History</a>
-								<button type="submit" class="btn btn-primary px-4 shadow-sm"
-									data-tip="Save this workout to your log and update progress">
-									Mark as Completed</button>
-							</div>
-						</form>
-					</div>
-				</div>
-			</div>
-		</div>
-	</div>
+                        <h5 class="card-title text-primary mb-4">
+                            Log a Completed Workout
+                        </h5>
 
-	<!-- Pretty Toast Notification Container -->
-	<div class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index: 1055;">
-		<!-- Success Toast -->
-		<div id="workoutToast" class="toast border-0 shadow-lg overflow-hidden" role="alert" aria-live="assertive" aria-atomic="true">
-			<div class="toast-header bg-success text-white border-0">
-				<span class="me-2 fs-5">🎉</span>
-				<strong class="me-auto">Well done!</strong>
-				<small class="text-white-50">Just now</small>
-				<button type="button" class="btn-close btn-close-white ms-2" data-bs-dismiss="toast" aria-label="Close"></button>
-			</div>
-			<div class="toast-body bg-white text-dark p-3">
-				<p class="mb-1 fw-bold text-primary fs-6" id="toastWorkoutName">Workout</p>
-				<p class="mb-0 text-muted small">
-					Completed in <span id="toastDuration" class="fw-semibold text-dark">0</span> minutes! Keep up the great streak.
-				</p>
-			</div>
-			<!-- 30-second countdown bar -->
-			<div class="toast-progress"></div>
-		</div>
+                        <form id="diary-form" method="post"
+                              th:action="@{/api/diary}">
 
-		<!-- Error Toast -->
-		<div id="errorToast" class="toast border-0 shadow-lg" role="alert" aria-live="assertive" aria-atomic="true">
-			<div class="toast-header bg-danger text-white border-0">
-				<span class="me-2">⚠️</span>
-				<strong class="me-auto">Oops!</strong>
-				<button type="button" class="btn-close btn-close-white ms-2" data-bs-dismiss="toast" aria-label="Close"></button>
-			</div>
-			<div class="toast-body bg-white text-dark">
-				Could not save workout log. Please check your login or inputs.
-			</div>
-		</div>
-	</div>
+                            <input type="hidden"
+                                   th:if="${_csrf != null}"
+                                   th:name="${_csrf.parameterName}"
+                                   th:value="${_csrf.token}" />
 
-	<div th:replace="~{fragments/footer :: footer}"></div>
+                            <!-- Workout Selection -->
+                            <div class="mb-3"
+                                 data-tip="Select the workout routine you completed">
 
-	<script
-		src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-	<script>
-    document.addEventListener("DOMContentLoaded", function () {
-      const params = new URLSearchParams(window.location.search);
-      const workoutName = params.get("workout");
-      if (workoutName) {
-        const select = document.getElementById("workoutId");
-        if (select) {
-          for (let i = 0; i < select.options.length; i++) {
-            if (select.options[i].text.trim().toLowerCase() === workoutName.trim().toLowerCase()) {
-              select.selectedIndex = i;
-              break;
+                                <label for="workoutId"
+                                       class="form-label fw-semibold">
+                                    Workout
+                                </label>
+
+                                <select id="workoutId"
+                                        name="workoutId"
+                                        class="form-select"
+                                        required>
+
+                                    <option value="">
+                                        Choose a workout...
+                                    </option>
+
+                                    <option th:each="w : ${workouts}"
+                                            th:value="${w.workoutId}"
+                                            th:text="${w.workoutName}">
+                                    </option>
+
+                                </select>
+                            </div>
+
+                            <!-- Date and Time -->
+                            <div class="row g-3 mb-3">
+
+                                <div class="col-md-6"
+                                     data-tip="Select the date you finished this workout">
+
+                                    <label for="date"
+                                           class="form-label fw-semibold">
+                                        Date
+                                    </label>
+
+                                    <input type="date"
+                                           id="date"
+                                           name="date"
+                                           th:value="${today}"
+                                           class="form-control"
+                                           required>
+                                </div>
+
+                                <div class="col-md-6"
+                                     data-tip="Select the time you completed the session">
+
+                                    <label for="time"
+                                           class="form-label fw-semibold">
+                                        Time
+                                    </label>
+
+                                    <input type="time"
+                                           id="time"
+                                           name="time"
+                                           th:value="${currentTime}"
+                                           class="form-control"
+                                           required>
+                                </div>
+
+                            </div>
+
+                            <!-- Duration -->
+                            <div class="mb-4"
+                                 data-tip="Choose how long your workout lasted">
+
+                                <label for="durationMinutes"
+                                       class="form-label fw-semibold">
+                                    Duration
+                                </label>
+
+                                <select id="durationMinutes"
+                                        name="durationMinutes"
+                                        class="form-select"
+                                        required>
+
+                                    <option value="">
+                                        How long?
+                                    </option>
+
+                                    <option value="30">
+                                        30 sec
+                                    </option>
+
+                                    <option th:each="m : ${#numbers.sequence(5, 120, 5)}"
+                                            th:value="${m}"
+                                            th:text="${m} + ' min'">
+                                    </option>
+
+                                </select>
+                            </div>
+
+                            <!-- Buttons -->
+                            <div class="d-grid d-sm-flex gap-2 justify-content-sm-end">
+
+                                <a th:href="@{/history}"
+                                   class="btn btn-outline-secondary"
+                                   data-tip="Go to your full workout history">
+                                    View History
+                                </a>
+
+                                <button type="submit"
+                                        class="btn btn-primary px-4 shadow-sm"
+                                        data-tip="Save this workout to your log and update progress">
+                                    Mark as Completed
+                                </button>
+
+                            </div>
+
+                        </form>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div class="toast-container position-fixed bottom-0 end-0 p-3"
+         style="z-index: 1055;">
+
+        <!-- Success Toast -->
+        <div id="workoutToast"
+             class="toast border-0 shadow-lg overflow-hidden"
+             role="alert"
+             aria-live="assertive"
+             aria-atomic="true">
+
+            <div class="toast-header bg-success text-white border-0">
+
+                <span class="me-2 fs-5">🎉</span>
+
+                <strong class="me-auto">
+                    Well done!
+                </strong>
+
+                <small class="text-white-50">
+                    Just now
+                </small>
+
+                <button type="button"
+                        class="btn-close btn-close-white ms-2"
+                        data-bs-dismiss="toast"
+                        aria-label="Close">
+                </button>
+
+            </div>
+
+            <div class="toast-body bg-white text-dark p-3">
+
+                <p class="mb-1 fw-bold text-primary fs-6"
+                   id="toastWorkoutName">
+                    Workout
+                </p>
+
+                <p class="mb-0 text-muted small">
+                    Completed in
+                    <span id="toastDuration"
+                          class="fw-semibold text-dark">0</span>!
+                    Keep up the great streak.
+                </p>
+
+            </div>
+
+            <div class="toast-progress"></div>
+
+        </div>
+
+        <!-- Error Toast -->
+        <div id="errorToast"
+             class="toast border-0 shadow-lg"
+             role="alert"
+             aria-live="assertive"
+             aria-atomic="true">
+
+            <div class="toast-header bg-danger text-white border-0">
+
+                <span class="me-2">⚠️</span>
+
+                <strong class="me-auto">
+                    Oops!
+                </strong>
+
+                <button type="button"
+                        class="btn-close btn-close-white ms-2"
+                        data-bs-dismiss="toast"
+                        aria-label="Close">
+                </button>
+
+            </div>
+
+            <div class="toast-body bg-white text-dark">
+                Could not save workout log.
+                Please check your login or inputs.
+            </div>
+
+        </div>
+
+    </div>
+
+    <div th:replace="~{fragments/footer :: footer}"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js">
+    </script>
+
+    <script>
+
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const params = new URLSearchParams(window.location.search);
+            const workoutName = params.get("workout");
+
+            if (workoutName) {
+
+                const select = document.getElementById("workoutId");
+
+                if (select) {
+
+                    for (let i = 0; i < select.options.length; i++) {
+
+                        if (select.options[i].text.trim().toLowerCase()
+                            === workoutName.trim().toLowerCase()) {
+
+                            select.selectedIndex = i;
+                            break;
+                        }
+                    }
+                }
             }
-          }
-        }
-      }
-    });
 
-    const form = document.getElementById("diary-form");
-    form.addEventListener("submit", function (event) {
-      event.preventDefault();
-      const formData = new FormData(form);
-
-      fetch("/api/diary", {
-        method: "POST",
-        body: formData
-      })
-        .then(response => {
-          if (!response.ok) {
-            throw new Error("Request failed with status " + response.status);
-          }
-          return response.json();
-        })
-        .then(data => {
-          // Populate the toast with workout details
-          document.getElementById("toastWorkoutName").textContent =
-            data.workout ? data.workout.workoutName : "Workout";
-          document.getElementById("toastDuration").textContent =
-            data.durationMinutes;
-
-          // Reset progress bar animation in case user submits multiple times
-          const toastEl = document.getElementById("workoutToast");
-          const progressBar = toastEl.querySelector(".toast-progress");
-          progressBar.style.animation = "none";
-          progressBar.offsetHeight; // trigger reflow
-          progressBar.style.animation = null;
-
-          // Show toast for 30 seconds (30000 ms)
-          const toast = new bootstrap.Toast(toastEl, {
-            delay: 30000
-          });
-          toast.show();
-        })
-        .catch(err => {
-          console.error(err);
-          const errorToastEl = document.getElementById("errorToast");
-          const errorToast = new bootstrap.Toast(errorToastEl, {
-            delay: 10000
-          });
-          errorToast.show();
         });
-    });
-  </script>
+
+
+        const form = document.getElementById("diary-form");
+
+        form.addEventListener("submit", function (event) {
+
+            event.preventDefault();
+
+            const formData = new FormData(form);
+
+            fetch("/api/diary", {
+                method: "POST",
+                body: formData
+            })
+
+            .then(response => {
+
+                if (!response.ok) {
+                    throw new Error(
+                        "Request failed with status " + response.status
+                    );
+                }
+
+                return response.json();
+
+            })
+
+            .then(data => {
+
+                // Display workout name
+                document.getElementById("toastWorkoutName").textContent =
+                    data.workout
+                        ? data.workout.workoutName
+                        : "Workout";
+
+
+                // Check workout type
+                const isWarmup = data.workout &&
+                    data.workout.workoutType === "Warm-up";
+
+
+                // Display duration with correct unit
+                document.getElementById("toastDuration").textContent =
+                    data.durationMinutes +
+                    (isWarmup ? " seconds" : " minutes");
+
+
+                // Reset progress bar animation
+                const toastEl =
+                    document.getElementById("workoutToast");
+
+                const progressBar =
+                    toastEl.querySelector(".toast-progress");
+
+                progressBar.style.animation = "none";
+
+                progressBar.offsetHeight;
+
+                progressBar.style.animation = null;
+
+
+                // Show success toast
+                const toast = new bootstrap.Toast(toastEl, {
+                    delay: 30000
+                });
+
+                toast.show();
+
+            })
+
+            .catch(err => {
+
+                console.error(err);
+
+                const errorToastEl =
+                    document.getElementById("errorToast");
+
+                const errorToast = new bootstrap.Toast(errorToastEl, {
+                    delay: 10000
+                });
+
+                errorToast.show();
+
+            });
+
+        });
+
+    </script>
+
 </body>
 </html>
