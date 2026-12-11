@@ -27,26 +27,25 @@ public class ProgressService {
         return workoutLogRepository.findByUser_UserIdOrderByCompletionDateDesc(userId);
     }
 
-public int getTotalMinutes(Integer userId) {
-    List<WorkoutLog> logs = getUserLogs(userId);
-    double totalMinutes = 0;
+    public int getTotalMinutes(Integer userId) {
+        List<WorkoutLog> logs = getUserLogs(userId);
+        double totalMinutes = 0;
 
-    for (WorkoutLog log : logs) {
-        if (log.getDurationMinutes() != null) {
-            int duration = log.getDurationMinutes();
+        for (WorkoutLog log : logs) {
+            if (log.getDurationMinutes() != null) {
+                int duration = log.getDurationMinutes();
 
-            if (log.getWorkout() != null &&
-                "Warm-up".equalsIgnoreCase(log.getWorkout().getWorkoutType())) {
-
-                totalMinutes += duration / 60.0;
-            } else {
-                totalMinutes += duration;
+                if (log.getWorkout() != null &&
+                    "Warm-up".equalsIgnoreCase(log.getWorkout().getWorkoutType())) {
+                    totalMinutes += duration / 60.0;
+                } else {
+                    totalMinutes += duration;
+                }
             }
         }
-    }
 
-    return (int) Math.round(totalMinutes);
-}
+        return (int) Math.round(totalMinutes);
+    }
 
     public int getRemainingMinutes(Integer userId) {
         int totalMinutes = getTotalMinutes(userId);
