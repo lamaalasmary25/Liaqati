@@ -5,6 +5,8 @@ import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.Collection;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+
 @Entity
 @Table(name = "users")
 public class User {
@@ -20,6 +22,7 @@ public class User {
 
     // تم تعديل الاسم هنا ليطابق نظام Spring Security مع الاحتفاظ باسم العمود في قاعدة البيانات
     @Column(name = "password_hash")
+    @JsonIgnore
     private String password; 
 
     private Integer age;
