@@ -1,4 +1,5 @@
 
+
 package com.liaqaty.liaqaty.entity;
 
 import jakarta.persistence.*;
@@ -30,6 +31,11 @@ public class Exercise {
     private Integer sets;
 
     private String rest;
+
+    @Column(name = "exercise_category")
+    private String exerciseCategory;
+
+    // Getters and Setters
 
     public Integer getExerciseId() {
         return exerciseId;
@@ -101,5 +107,13 @@ public class Exercise {
 
     public void setRest(String rest) {
         this.rest = rest;
+    }
+
+    public String getExerciseCategory() {
+        return exerciseCategory;
+    }
+
+    public void setExerciseCategory(String exerciseCategory) {
+        this.exerciseCategory = exerciseCategory;
     }
 }
